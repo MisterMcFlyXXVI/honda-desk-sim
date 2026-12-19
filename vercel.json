@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "app": {
+    "honda-desk-sim": {
       "root": ".",
       "framework": "vite"
     }
@@ -10,7 +10,7 @@
     {
       "source": "/(.*)",
       "destination": {
-        "service": "app"
+        "service": "honda-desk-sim"
       }
     }
   ]
