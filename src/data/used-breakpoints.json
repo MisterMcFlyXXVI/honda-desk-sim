@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "scope": "US-market CR-V, Civic and Passport, model years 2015-2025. Only facts that could be checked are listed; years/topics without a verified source are in each model's `not_verified` list instead of being guessed.",
+    "verification_levels": {
+      "honda_info_center": "Read directly from Honda's dealer Feature Guide / Features-by-Trim sheet for that model year (hondainfocenter.com).",
+      "press": "Reported by automotive press / Honda timelines found by web search; not cross-checked against a Honda sheet.",
+      "not_verified": "Believed but not confirmed. Do not present to a customer as fact."
+    }
+  },
+  "models": [
+    {
+      "model": "CR-V",
+      "generations": [
+        { "name": "4th gen (refresh)", "years": [2015, 2016] },
+        { "name": "5th gen", "years": [2017, 2022] },
+        { "name": "6th gen", "years": [2023, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2015, "topic": "engine/transmission", "detail": "Mid-cycle refresh: 2.4L four-cylinder rated 185 hp paired with a CVT, replacing the prior 5-speed automatic.", "verification": "press" },
+        { "year": 2017, "topic": "generation", "detail": "5th generation launches; first CR-V with a 1.5L turbo engine (190 hp).", "verification": "press" },
+        { "year": 2020, "topic": "engine", "detail": "Sheet lists 1.5L turbo at 190 hp and a hybrid CR-V with 212 hp system output.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "honda_sensing", "detail": "Honda Sensing listed on all four trims (LX, EX, EX-L, Touring).", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "infotainment", "detail": "7-inch audio display.", "verification": "honda_info_center" },
+        { "year": 2022, "topic": "trims", "detail": "Trims: LX, Special Edition, EX, EX-L, Touring. Blind Spot Information is not on LX. Hybrid still 212 hp.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "generation", "detail": "6th generation: gas 1.5T 190 hp, new two-motor hybrid at 204 hp.", "verification": "press" },
+        { "year": 2024, "topic": "trims/powertrain", "detail": "Trims: LX, EX, Sport Hybrid, EX-L, Sport-L Hybrid, Sport Touring Hybrid. Gas 190 hp; hybrid 204 hp with e-CVT.", "verification": "honda_info_center" },
+        { "year": 2024, "topic": "infotainment", "detail": "Wireless CarPlay and the 9-inch screen only on EX-L, Sport-L Hybrid and Sport Touring Hybrid; LX, EX and Sport Hybrid have a 7-inch screen with wired smartphone link.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims", "detail": "Same six trims as 2024; no TrailSport yet.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "9-inch screen with wireless CarPlay on every trim; TrailSport Hybrid added. See honda-catalog.json.", "verification": "honda_info_center" }
+      ],
+      "not_verified": [
+        "Which 2015-2019 CR-V trims had Honda Sensing (trim-dependent; not confirmed)",
+        "Exact model year Honda Sensing became standard on every trim before 2020",
+        "Year wireless CarPlay first appeared on 5th-gen trims"
+      ]
+    },
+    {
+      "model": "Civic",
+      "generations": [
+        { "name": "10th gen", "years": [2016, 2021] },
+        { "name": "11th gen", "years": [2022, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2016, "topic": "generation", "detail": "10th generation launches.", "verification": "press" },
+        { "year": 2017, "topic": "performance", "detail": "Turbocharged Civic Si arrives with the 10th generation.", "verification": "press" },
+        { "year": 2020, "topic": "body style", "detail": "Last model year for the Civic Coupe.", "verification": "press" },
+        { "year": 2022, "topic": "generation", "detail": "11th generation launches.", "verification": "press" },
+        { "year": 2023, "topic": "engine", "detail": "Sedan sheet: 2.0L DOHC i-VTEC 158 hp @ 6,500 rpm; 1.5L turbo 180 hp @ 6,000 rpm (EX and above).", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "honda_sensing", "detail": "Honda Sensing features appear in the base LX equipment list.", "verification": "honda_info_center" },
+        { "year": 2024, "topic": "engine", "detail": "Same engine lineup as 2023: 2.0L 158 hp and 1.5T 180 hp.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "engine/hybrid", "detail": "2.0L Atkinson-cycle engine at 150 hp; new two-motor hybrid (2.0L 141 hp engine, 200 hp system).", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims", "detail": "Gas Sport Touring dropped as the hybrid arrives.", "verification": "press" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "Carryover from 2025 per press; 2027 adds Sport-L. See honda-catalog.json.", "verification": "press" }
+      ],
+      "not_verified": [
+        "2015 (9th-gen) specifications",
+        "Engine horsepower for 2016-2021 (10th gen)",
+        "Which model year Honda Sensing became standard on every Civic trim",
+        "Which model year wireless CarPlay first appeared (it shows in upper-trim columns of the 2023/2024 sheets only)",
+        "2022 Features-by-Trim sheet details"
+      ]
+    },
+    {
+      "model": "Passport",
+      "generations": [
+        { "name": "Not sold", "years": [2015, 2018] },
+        { "name": "3rd gen (revival)", "years": [2019, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2015, "topic": "availability", "detail": "No Passport in the US lineup 2015-2018 (model absent after 2002/2003 until 2019).", "verification": "press" },
+        { "year": 2019, "topic": "return", "detail": "Passport returns with a 3.5L V6 (280 hp) and 9-speed automatic.", "verification": "press" },
+        { "year": 2020, "topic": "powertrain", "detail": "3.5L V6 280 hp / 262 lb-ft, 9-speed automatic.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "trims", "detail": "Sport, EX-L, Touring, Elite.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "honda_sensing", "detail": "Honda Sensing standard on all trims; Blind Spot Information not on Sport.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "infotainment", "detail": "8-inch display.", "verification": "honda_info_center" },
+        { "year": 2022, "topic": "trims", "detail": "EX-L, TrailSport, Elite.", "verification": "honda_info_center" },
+        { "year": 2024, "topic": "trims", "detail": "EX-L, TrailSport, Black Edition; 8-inch display, wired CarPlay.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims/chassis", "detail": "EX-L, TrailSport, Black Edition; 280 hp; ground clearance 8.1 in (per sheet); 8-inch display, wired CarPlay.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "285 hp, 12.3-inch screen, wireless CarPlay; trims RTL / TrailSport / TrailSport Elite. See honda-catalog.json.", "verification": "honda_info_center" }
+      ],
+      "not_verified": [
+        "2021 and 2023 sheet details",
+        "Any Passport transmission change before 2026 (the 2026/2027 sheets list a 10-speed; earlier years listed 9-speed)",
+        "Exact 2019 launch trims"
+      ]
+    }
+  ]
+}

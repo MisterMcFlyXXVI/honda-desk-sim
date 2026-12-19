@@ -1,0 +1,4360 @@
+[
+  {
+    "id": "2026-cr-v-lx",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "LX",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 30920,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "17 in Steel with Covers",
+      "tire_type": "All-season 235/65R17 104H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7.0-in TFT Meter Display",
+        "160-Watt Audio System with 4 Speakers",
+        "Wireless phone charger (Qi)",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "EPA city/hwy/comb: 28/34/30 -> 28/33/30; touchscreen: 7-inch -> 9-inch; wireless Apple CarPlay/Android Auto added"
+    }
+  },
+  {
+    "id": "2026-cr-v-ex",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "EX",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 33150,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "18 in Silver-Painted Alloys",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7.0-in TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature",
+        "Wheels: 17 in Steel with Covers -> 18 in Silver-Painted Alloys",
+        "Blind Spot Information System",
+        "Cross Traffic Monitor",
+        "Key Fob Activated Remote Engine Start",
+        "Heated Side Mirrors",
+        "Smart Entry with Walk Away Auto Lock",
+        "Illuminated Driver's and Front Passenger's Vanity Mirrors",
+        "Dual-Zone Automatic Climate Control System",
+        "Heated Front Seats",
+        "Driver's Seat with 10-Way Power Adjustment, including 2-Way Power Lumbar Support",
+        "240-Watt Audio System with 6 Speakers",
+        "USB-C 3.0A Charging Port - Rear Seats"
+      ],
+      "delta_from_prior_year": "EPA city/hwy/comb: 28/34/30 -> 28/33/30; touchscreen: 7-inch -> 9-inch; wireless Apple CarPlay/Android Auto added"
+    }
+  },
+  {
+    "id": "2026-cr-v-ex-l",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "EX-L",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 35400,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "18 in Silver-Painted Alloys",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-in Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Power Tailgate with Programmable Height",
+        "Parking Sensors",
+        "Low-Speed Braking Control",
+        "Leather-Wrapped Steering Wheel",
+        "Leather-Wrapped Shift Knob",
+        "Automatic-Dimming Rearview Mirror",
+        "Two-Position Driver's Seat Memory",
+        "Leather-Trimmed Seats",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "10.2-in Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers"
+      ],
+      "delta_from_prior_year": "EPA city/hwy/comb: 28/34/30 -> 28/33/30; instrument display: 7.0-in Digital Instrument Cluster Screen -> 10.2-in Digital Instrument Cluster"
+    }
+  },
+  {
+    "id": "2026-cr-v-sport-hybrid",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "Sport Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 35630,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        43,
+        36,
+        40
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7.0-in TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 40/34/37 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Silver-Painted Alloys -> 18 in Gloss Black Alloys",
+        "Gloss Black Mirror Caps",
+        "Dual Chrome Exhaust Finishers",
+        "Black Roof Rails",
+        "7.0-in TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wi-Fi Hotspot Capability"
+      ],
+      "delta_from_prior_year": "touchscreen: 7-inch -> 9-inch; wireless Apple CarPlay/Android Auto added; Wi-Fi hotspot added"
+    }
+  },
+  {
+    "id": "2026-cr-v-sport-l-hybrid",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "Sport-L Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 38725,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        43,
+        36,
+        40
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-in Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 40/34/37 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Power Tailgate with Programmable Height",
+        "Parking Sensors",
+        "Low-Speed Braking Control",
+        "Automatic-Dimming Rearview Mirror",
+        "Two-Position Driver's Seat Memory",
+        "Leather-Trimmed Seats",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "10.2-in Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers"
+      ],
+      "delta_from_prior_year": "Wi-Fi hotspot added; instrument display: 7.0-in Digital Instrument Cluster Screen -> 10.2-in Digital Instrument Cluster"
+    }
+  },
+  {
+    "id": "2026-cr-v-trailsport-hybrid",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "TrailSport Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 38800,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "AWD (Real-Time AWD with Intelligent Control System, standard)",
+      "mpg_city_hwy_comb": [
+        38,
+        33,
+        35
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18 in Shark Gray Alloys",
+      "tire_type": "All-terrain 235/60R18 107V",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black TrailSport Cloth",
+        "accent_color": "Amber ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-in Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Heated steering wheel",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Gloss Black Alloys -> 18 in Shark Gray Alloys",
+        "All-Terrain Tires: 235/60R18 107V"
+      ],
+      "delta_from_prior_year": "No same-named trim in the 2025 CR-V lineup (LX, EX, Sport Hybrid, EX-L, Sport-L Hybrid, Sport Touring Hybrid); first listed for 2026"
+    }
+  },
+  {
+    "id": "2026-cr-v-sport-touring-hybrid",
+    "year": 2026,
+    "model": "CR-V",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 42550,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "AWD (Real-Time AWD with Intelligent Control System, standard)",
+      "mpg_city_hwy_comb": [
+        40,
+        34,
+        37
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "19 in Gloss Black Alloys",
+      "tire_type": "All-season 235/55R19 101H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-in Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Heated steering wheel",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Shark Gray Alloys -> 19 in Gloss Black Alloys",
+        "Parking Sensors",
+        "Low-Speed Braking Control",
+        "Automatic-Dimming Rearview Mirror",
+        "Two-Position Driver's Seat Memory",
+        "Leather-Trimmed Seats",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Google built-in",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer"
+      ],
+      "delta_from_prior_year": "instrument display: 7.0-in Digital Instrument Cluster Screen -> 10.2-in Digital Instrument Cluster"
+    }
+  },
+  {
+    "id": "2027-cr-v-lx",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "LX",
+    "status": "carryover",
+    "body_style": "compact-suv",
+    "msrp_estimate": 31520,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "17in steel wheels with covers",
+      "tire_type": "All-season 235/65R17 104H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7-Inch TFT Meter Display",
+        "160-Watt Audio System with 4 Speakers",
+        "Wireless phone charger (Qi)",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "MSRP +$600 ($30,920 -> $31,520); wheel name now '17in steel wheels with covers' (was '17 in Steel with Covers'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-ex",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "EX",
+    "status": "carryover",
+    "body_style": "compact-suv",
+    "msrp_estimate": 33550,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "18in Sparkle Silver",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7-Inch TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature",
+        "Wheels: 17in steel wheels with covers -> 18in Sparkle Silver",
+        "Blind Spot Information System",
+        "Rear Cross Traffic Monitor",
+        "Key Fob Activated Remote Engine Start",
+        "240-Watt Audio System with 6 Speakers",
+        "USB-C 3.0A Charging Port - Front Seats",
+        "USB-C 3.0A Charging Port - Rear Seats",
+        "Heated Front Seats",
+        "Driver's Seat with 10-Way Power Adjustment with 2-Way Power Lumbar Support",
+        "Dual Zone Climate Control",
+        "Smart Entry with Walk Away Auto Lock",
+        "Passenger-Side Seatback Pocket",
+        "Heated Side Mirrors"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($33,150 -> $33,550); wheel name now '18in Sparkle Silver' (was '18 in Silver-Painted Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-ex-l",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "EX-L",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 35800,
+    "powertrain": {
+      "engine": "1.5L turbocharged DOHC VTEC inline-4 (1,498 cc)",
+      "horsepower": 190,
+      "torque_lb_ft": 179,
+      "transmission": "CVT",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        28,
+        33,
+        30
+      ],
+      "towing_lbs": 1500
+    },
+    "visuals": {
+      "wheel_style": "18in Shark Gray",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 27/31/29 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18in Sparkle Silver -> 18in Shark Gray",
+        "Low Speed Braking Control",
+        "Parking Sensors",
+        "10.2-Inch Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Leather-Trimmed Seats",
+        "Two-Position Driver's Seat Memory",
+        "Passenger Seat with 4-Way Power Adjustment",
+        "Automatic-Dimming Rearview Mirror",
+        "Leather Wrapped Steering Wheel & Shift Knob",
+        "Power Tailgate"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($35,400 -> $35,800); wheel finish changed: '18in Shark Gray' (was '18 in Silver-Painted Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-sport-hybrid",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "Sport Hybrid",
+    "status": "carryover",
+    "body_style": "compact-suv",
+    "msrp_estimate": 36030,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        43,
+        36,
+        40
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18in Berlina Black",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "7-Inch TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 40/34/37 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18in Shark Gray -> 18in Berlina Black",
+        "7-Inch TFT Meter Display",
+        "240-Watt Audio System with 6 Speakers",
+        "Wi-Fi Hotspot Capability",
+        "Passenger Seat with Manual Height Adjustment",
+        "Black Roof Rails",
+        "Gloss Black Mirror Caps",
+        "Dual Chrome Exhaust Finishers"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($35,630 -> $36,030); wheel name now '18in Berlina Black' (was '18 in Gloss Black Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-sport-l-hybrid",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "Sport-L Hybrid",
+    "status": "carryover",
+    "body_style": "compact-suv",
+    "msrp_estimate": 39125,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD (Real-Time AWD available)",
+      "mpg_city_hwy_comb": [
+        43,
+        36,
+        40
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18in Berlina Black",
+      "tire_type": "All-season 235/60R18 103H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof",
+        "EPA with available AWD: 40/34/37 mpg"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Low Speed Braking Control",
+        "Parking Sensors",
+        "10.2-Inch Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Leather-Trimmed Seats",
+        "Two-Position Driver's Seat Memory",
+        "Passenger Seat with 4-Way Power Adjustment",
+        "Automatic-Dimming Rearview Mirror",
+        "Power Tailgate"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($38,725 -> $39,125); wheel name now '18in Berlina Black' (was '18 in Gloss Black Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-trailsport-hybrid",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "TrailSport Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 39200,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "AWD (Real-Time AWD with Intelligent Control System, standard)",
+      "mpg_city_hwy_comb": [
+        38,
+        33,
+        35
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "18in Shark Gray",
+      "tire_type": "All-terrain 235/60R18 107V",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black TrailSport Cloth",
+        "accent_color": "Amber ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "320-Watt Audio System with 8 Speakers",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Honda Trail Experience (HTX)",
+        "Heated steering wheel",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18in Berlina Black -> 18in Shark Gray",
+        "All-Terrain Tires: 235 / 60R18 107V",
+        "Honda Trail Experience",
+        "Passenger Seat with Manual Height Adjustment",
+        "Heated Steering Wheel"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($38,800 -> $39,200); Honda Trail Experience (HTX) added; wheel name now '18in Shark Gray' (was '18 in Shark Gray Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2027-cr-v-sport-touring-hybrid",
+    "year": 2027,
+    "model": "CR-V",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "compact-suv",
+    "msrp_estimate": 42950,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 145 hp / 138 lb-ft, traction motor 181 hp / 247 lb-ft",
+      "horsepower": 204,
+      "torque_lb_ft": 247,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "AWD (Real-Time AWD with Intelligent Control System, standard)",
+      "mpg_city_hwy_comb": [
+        40,
+        34,
+        37
+      ],
+      "towing_lbs": 1000
+    },
+    "visuals": {
+      "wheel_style": "19in Berlina Black",
+      "tire_type": "All-season 235/55R19 101H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "Dual Chrome Exhaust Finishers",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Canyon River Blue Metallic",
+          "code": "B-640M",
+          "hex": "#3b4564",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic",
+          "code": "R-569M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Heated steering wheel",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Google built-in",
+        "Wheels: 18in Shark Gray -> 19in Berlina Black",
+        "Low Speed Braking Control",
+        "Parking Sensors",
+        "Bose Premium Sound System with 12 Speakers",
+        "Leather-Trimmed Seats",
+        "Two-Position Driver's Seat Memory",
+        "Passenger Seat with 4-Way Power Adjustment",
+        "Automatic-Dimming Rearview Mirror",
+        "Power Tailgate with Hands-Free Access"
+      ],
+      "delta_from_prior_year": "MSRP +$400 ($42,550 -> $42,950); Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan; wheel name now '19in Berlina Black' (was '19 in Gloss Black Alloys'); Driver Attention Monitor appears in the prior-year Honda table but is not listed in this year's table"
+    }
+  },
+  {
+    "id": "2026-civic-sedan-lx",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "LX",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 24695,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        32,
+        41,
+        36
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "16 in with Full Covers",
+      "tire_type": "All-season 215/55R16 93H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "160-Watt Audio System with 4 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2026-civic-sedan-sport",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 26695,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        31,
+        39,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "Chrome Exhaust Finisher",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-Watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 16 in with Full Covers -> 18 in Gloss Black Alloys",
+        "Blind Spot Information System",
+        "Paddle Shifters",
+        "Rear Cross Traffic Monitor",
+        "180-Watt Audio System with 8 Speakers",
+        "Sport Pedals",
+        "Heated Side Mirrors",
+        "Black Mirror Covers",
+        "Chrome Exhaust Finisher",
+        "Smart Entry with Walk Away Auto Lock"
+      ],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2026-civic-sedan-sport-hybrid",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport Hybrid",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 29395,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        47,
+        49
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-Watt Audio System with 8 Speakers",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature",
+        "Dual-Zone Automatic Climate Control System",
+        "Passenger-Side Seatback Pocket",
+        "Heated Seats"
+      ],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2026-civic-sedan-sport-touring-hybrid",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 32395,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        47,
+        49
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Alloys with Matte Shark Gray Inserts",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Google built-in",
+        "Wheels: 18 in Gloss Black Alloys -> 18 in Alloys with Matte Shark Gray Inserts",
+        "Low-Speed Braking Control",
+        "Parking Sensors",
+        "9-Inch Color Touchscreen",
+        "10.2-Inch Digital Instrument Cluster",
+        "Alexa Built-In",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Wireless Apple CarPlay Compatibility",
+        "Wireless Android Auto Compatibility",
+        "Wi-Fi Hotspot Capability",
+        "Wireless Phone Charger",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Side Mirrors with Integrated LED Turn indicators"
+      ],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2027-civic-sedan-lx",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "LX",
+    "status": "carryover",
+    "body_style": "sedan",
+    "msrp_estimate": 24995,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        32,
+        41,
+        36
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "16 in with Full Covers",
+      "tire_type": "All-season 215/55R16 93H",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "160-watt Audio System with 4 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "MSRP +$300 ($24,695 -> $24,995)"
+    }
+  },
+  {
+    "id": "2027-civic-sedan-sport",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport",
+    "status": "carryover",
+    "body_style": "sedan",
+    "msrp_estimate": 26995,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        31,
+        39,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "Chrome Exhaust Finisher",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 16 in with Full Covers -> 18 in Gloss Black Alloys",
+        "Paddle Shifters",
+        "Blind Spot Information System",
+        "Rear Cross Traffic Monitor",
+        "Leather-Wrapped Steering Wheel",
+        "Remote Engine Start",
+        "180-watt Audio System with 8 Speakers",
+        "Sport Pedals",
+        "Heated Side Mirrors",
+        "Gloss Black Mirror Covers",
+        "Chrome Exhaust Finisher",
+        "Smart Entry with Walk Away Auto Lock"
+      ],
+      "delta_from_prior_year": "MSRP +$300 ($26,695 -> $26,995)"
+    }
+  },
+  {
+    "id": "2027-civic-sedan-sport-l",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport-L",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 28495,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        31,
+        39,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "Chrome Exhaust Finisher",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Heated Front Seats",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Dual-Zone Automatic Climate Control System",
+        "Driver's and Front Passenger's Illuminated Vanity Mirrors",
+        "Passenger-Side Seatback Pocket"
+      ],
+      "delta_from_prior_year": "New trim for 2027 (no 2026 Civic Sedan Sport-L); MSRP $28,495"
+    }
+  },
+  {
+    "id": "2027-civic-sedan-sport-hybrid",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport Hybrid",
+    "status": "carryover",
+    "body_style": "sedan",
+    "msrp_estimate": 29695,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        47,
+        49
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature"
+      ],
+      "delta_from_prior_year": "MSRP +$300 ($29,395 -> $29,695)"
+    }
+  },
+  {
+    "id": "2027-civic-sedan-sport-touring-hybrid",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "sedan",
+    "msrp_estimate": 32695,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        47,
+        49
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Alloys with Matte Shark Gray Inserts",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Blue Lagoon Pearl",
+          "code": "B-645P",
+          "hex": "#30579b",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "None listed",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers with Subwoofer",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Honda S+ Shift (Prelude-derived drive mode)",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Google built-in",
+        "Wheels: 18 in Gloss Black Alloys -> 18 in Alloys with Matte Shark Gray Inserts",
+        "Honda S+ Shift",
+        "Low Speed Braking Control",
+        "Parking Sensors",
+        "Automatic-Dimming Rearview Mirror",
+        "9-Inch Color Touchscreen",
+        "10.2-Inch Digital Instrument Cluster",
+        "Alexa Built-In",
+        "Bose Premium Sound System with 12 Speakers with Subwoofer",
+        "Wireless Apple CarPlay Compatibility",
+        "Wireless Android Auto Compatibility",
+        "Wi-Fi Hotspot Capability",
+        "Wireless Phone Charger",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Side Mirrors with Integrated LED Turn Indicators"
+      ],
+      "delta_from_prior_year": "MSRP +$300 ($32,395 -> $32,695); Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan"
+    }
+  },
+  {
+    "id": "2026-civic-hatchback-sport",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 27895,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        30,
+        38,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18-in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2026-civic-hatchback-sport-hybrid",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport Hybrid",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 30595,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        45,
+        48
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18-in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature",
+        "Heated Front Seats",
+        "Dual-Zone Automatic Climate Control System",
+        "Passenger-Side Seatback Pocket"
+      ],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2026-civic-hatchback-sport-touring-hybrid",
+    "year": 2026,
+    "model": "Civic",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 33595,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        45,
+        48
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18-in Alloys with Matte Shark Gray Inserts",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "None listed",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18-in Gloss Black Alloys -> 18-in Alloys with Matte Shark Gray Inserts",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Low-Speed Braking Control",
+        "Parking Sensors",
+        "Automatic-Dimming Rearview Mirror",
+        "9-Inch Color Touchscreen",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in",
+        "Alexa Built-In",
+        "Wireless Apple CarPlay Compatibility",
+        "Wireless Android Auto Compatibility",
+        "Wi-Fi Hotspot Capability",
+        "Wireless Phone Charger",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Side Mirrors with Integrated LED Turn Indicators"
+      ],
+      "delta_from_prior_year": "Carryover from 2025 per press: no engine, equipment or chassis changes reported; MSRP up modestly (>= $345 per press)"
+    }
+  },
+  {
+    "id": "2027-civic-hatchback-sport",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport",
+    "status": "carryover",
+    "body_style": "hatchback",
+    "msrp_estimate": 28195,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        30,
+        38,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "MSRP +$300 ($27,895 -> $28,195)"
+    }
+  },
+  {
+    "id": "2027-civic-hatchback-sport-l",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport-L",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 29695,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc)",
+      "horsepower": 150,
+      "torque_lb_ft": 133,
+      "transmission": "CVT with paddle shifters",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        30,
+        38,
+        34
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather",
+        "accent_color": "Red ambient lighting",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Heated Front Seats",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Dual-Zone Automatic Climate Control System",
+        "Driver's and Front Passenger's Illuminated Vanity Mirrors",
+        "Passenger-Side Seatback Pocket"
+      ],
+      "delta_from_prior_year": "New trim for 2027 (no 2026 Civic Hatchback Sport-L); MSRP $29,695"
+    }
+  },
+  {
+    "id": "2027-civic-hatchback-sport-hybrid",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport Hybrid",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 30895,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        44,
+        47
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Gloss Black Alloys",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Cloth; Gray Cloth",
+        "accent_color": "None listed",
+        "screen_inches": 7.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)"
+      ],
+      "tech_highlights": [
+        "7-inch touchscreen with Apple CarPlay and Android Auto (wired)",
+        "7-Inch TFT Meter",
+        "180-watt Audio System with 8 Speakers",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "One-Touch Power Moonroof with Tilt Feature"
+      ],
+      "delta_from_prior_year": "MSRP +$300 ($30,595 -> $30,895); EPA city/hwy/comb: 50/45/48 -> 50/44/47"
+    }
+  },
+  {
+    "id": "2027-civic-hatchback-sport-touring-hybrid",
+    "year": 2027,
+    "model": "Civic",
+    "trim": "Sport Touring Hybrid",
+    "status": "active",
+    "body_style": "hatchback",
+    "msrp_estimate": 33895,
+    "powertrain": {
+      "engine": "2.0L Atkinson-cycle DOHC inline-4 (1,993 cc) + two-motor hybrid system; engine 141 hp / 134 lb-ft, traction motor 181 hp / 232 lb-ft",
+      "horsepower": 200,
+      "torque_lb_ft": 232,
+      "transmission": "Direct drive unit (two-motor hybrid, no conventional gearbox)",
+      "drivetrain": "FWD",
+      "mpg_city_hwy_comb": [
+        50,
+        44,
+        47
+      ],
+      "towing_lbs": 0
+    },
+    "visuals": {
+      "wheel_style": "18 in Alloys with Matte Shark Gray Inserts",
+      "tire_type": "All-season 235/40R18 91W",
+      "roof_rails": false,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Boost Blue Pearl",
+          "code": "B-637P",
+          "hex": "#23ade8",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Meteorite Gray Metallic",
+          "code": "NH-904M",
+          "hex": "#5a5a5a",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-883P",
+          "hex": "#f3f3ef",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Rallye Red",
+          "code": "R-513",
+          "hex": "#e21d26",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sand Dune Pearl",
+          "code": "YR-662P",
+          "hex": "#d4cbb5",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Solar Silver Metallic",
+          "code": "NH-932M",
+          "hex": "#99999c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Urban Gray Pearl",
+          "code": "NH-912P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "None listed",
+        "screen_inches": 9.0
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS)",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI)",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)"
+      ],
+      "tech_highlights": [
+        "9-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Honda S+ Shift (Prelude-derived drive mode)",
+        "One-touch power moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Gloss Black Alloys -> 18 in Alloys with Matte Shark Gray Inserts",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Honda S+ Shift",
+        "Low-Speed Braking Control",
+        "Parking Sensors",
+        "Automatic-Dimming Rearview Mirror",
+        "9-Inch Color Touchscreen",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in",
+        "Alexa Built-In",
+        "Wireless Apple CarPlay Compatibility",
+        "Wireless Android Auto Compatibility",
+        "Wi-Fi Hotspot Capability",
+        "Wireless Phone Charger",
+        "Leather-Trimmed Seats",
+        "Driver's Seat with 8-Way Power Adjustment",
+        "Front Passenger's Seat with 4-Way Power Adjustment",
+        "Side Mirrors with Integrated LED Turn Indicators"
+      ],
+      "delta_from_prior_year": "MSRP +$300 ($33,595 -> $33,895); EPA city/hwy/comb: 50/45/48 -> 50/44/47; Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan"
+    }
+  },
+  {
+    "id": "2026-passport-rtl",
+    "year": 2026,
+    "model": "Passport",
+    "trim": "RTL",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 44950,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 285,
+      "torque_lb_ft": 262,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        19,
+        25,
+        21
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Shark Gray Alloys",
+      "tire_type": "All-season 265/60R18 110H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Obsidian Blue Pearl",
+          "code": "B-588P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "No same-named trim in the 2025 Passport lineup (EX-L, TrailSport, Black Edition); first listed for 2026"
+    }
+  },
+  {
+    "id": "2026-passport-trailsport",
+    "year": 2026,
+    "model": "Passport",
+    "trim": "TrailSport",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 48650,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 285,
+      "torque_lb_ft": 262,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        18,
+        23,
+        20
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Matte Shark Gray Alloys",
+      "tire_type": "All-terrain 275/60R18 113T",
+      "roof_rails": true,
+      "lower_garnish": "Underbody Skid Plate, High Visibility Recovery Hooks",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sunset Orange",
+          "code": "YR-585",
+          "hex": "#d2592c",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Obsidian Blue Pearl",
+          "code": "B-588P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Synthetic Leather w/Orange Accents",
+        "accent_color": "Orange (TrailSport contrast stitching and accents)",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Panoramic moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "All-Terrain Tires: 275 / 60R18 113T",
+        "Off-Road Tuned Suspension",
+        "Underbody Skid Plate",
+        "Wheels: 18 in Shark Gray Alloys -> 18 in Matte Shark Gray Alloys",
+        "LED Fog Lights",
+        "Panoramic Moonroof with Tilt and Slide Function",
+        "Heated Wiper Zone",
+        "Side Mirror Turn Indicator",
+        "Trailer Hitch with Harness and Hitch Panel",
+        "Gloss Black Power Folding Side Mirrors",
+        "High Visibility Recovery Hooks",
+        "Durable Leatherette and Cloth Seats with TrailSport Orange Stiching and Accents"
+      ],
+      "delta_from_prior_year": "horsepower: 280 -> 285; touchscreen: 8-inch -> 12.3-inch; wireless Apple CarPlay/Android Auto added; Wi-Fi hotspot added; underbody skid plate added; seats: Leather-Trimmed Seats -> Durable Leatherette and Cloth Seats with TrailSport Orange Stiching and Accents; ground clearance (in): 8.1 in -> 8.3; wheel name now '18 in Matte Shark Gray Alloys' (was '18-in Pewter Gray Alloys'); newly listed in Honda Sensing/driver-assist table: Traffic Sign Recognition System (TSR), Traffic Jam Assist, Low Speed Braking Control, Driver Attention Monitor"
+    }
+  },
+  {
+    "id": "2026-passport-trailsport-elite",
+    "year": 2026,
+    "model": "Passport",
+    "trim": "TrailSport Elite",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 52650,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 285,
+      "torque_lb_ft": 262,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        18,
+        23,
+        20
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Berlina Black w/Machine-Finish Alloys",
+      "tire_type": "All-terrain 275/60R18 113T",
+      "roof_rails": true,
+      "lower_garnish": "Underbody Skid Plate, High Visibility Recovery Hooks",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sunset Orange",
+          "code": "YR-585",
+          "hex": "#d2592c",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Obsidian Blue Pearl",
+          "code": "B-588P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Perforated Leather; Brown Perforated Leather; Gray Perforated Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Years Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "TrailWatch off-road camera views",
+        "Multiview camera system",
+        "Heated steering wheel",
+        "Panoramic moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Matte Shark Gray Alloys -> 18 in Berlina Black w/Machine-Finish Alloys",
+        "Multi-View Camera System",
+        "TrailWatch",
+        "Smart Entry with Walk Away Auto Lock",
+        "Power Lift Tailgate with Hands Free Access and Walk Away Close",
+        "Auto-Dimming Side Mirrors",
+        "Perforated Leather with Contrast Stitching and Accents and Black Piping",
+        "Ventilated Front Seats",
+        "Rear Outboard Heated Seats",
+        "Heated Steering Wheel",
+        "Integrated Rear Door Sunshades",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer"
+      ],
+      "delta_from_prior_year": "No same-named trim in the 2025 Passport lineup (EX-L, TrailSport, Black Edition); first listed for 2026"
+    }
+  },
+  {
+    "id": "2027-passport-rtl",
+    "year": 2027,
+    "model": "Passport",
+    "trim": "RTL",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 45195,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 280,
+      "torque_lb_ft": 258,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        19,
+        25,
+        21
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Shark Gray Alloys",
+      "tire_type": "All-season 265/60R18 110H",
+      "roof_rails": true,
+      "lower_garnish": "None listed",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Smoke Blue Pearl",
+          "code": "B-642P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Leather; Gray Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)"
+      ],
+      "key_upgrades_over_prior_trim": [],
+      "delta_from_prior_year": "MSRP +$245 ($44,950 -> $45,195); horsepower: 285 -> 280; torque (lb-ft): 262 -> 258; Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan"
+    }
+  },
+  {
+    "id": "2027-passport-trailsport",
+    "year": 2027,
+    "model": "Passport",
+    "trim": "TrailSport",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 49995,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 280,
+      "torque_lb_ft": 258,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        18,
+        22,
+        20
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Matte Shark Gray Alloys",
+      "tire_type": "All-terrain 275/60R18 113T",
+      "roof_rails": true,
+      "lower_garnish": "Underbody Skid Plate, High Visibility Recovery Hooks",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sunset Orange",
+          "code": "YR-585",
+          "hex": "#d2592c",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Smoke Blue Pearl",
+          "code": "B-642P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black HondaTex™ Synthetic Leather w/Orange Accents",
+        "accent_color": "Orange (TrailSport contrast stitching and accents)",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Honda Trail Experience (HTX)",
+        "TrailWatch off-road camera views",
+        "Multiview camera system",
+        "Heated steering wheel",
+        "Panoramic moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "All-Terrain Tires: 275 / 60R18 113T",
+        "Off-Road Tuned Suspension",
+        "TrailWatch",
+        "Underbody Skid Plate",
+        "Wheels: 18 in Shark Gray Alloys -> 18 in Matte Shark Gray Alloys",
+        "Multiview Camera System",
+        "Honda Trail Experience",
+        "Durable HondaTex and Cloth Seats with TrailSport Orange Stiching and Accents",
+        "Heated Steering Wheel",
+        "LED Fog Lights",
+        "Panoramic Moonroof with Tilt and Slide Function",
+        "Heated Wiper Zone",
+        "Side Mirror Turn Indicator",
+        "Trailer Hitch with Harness and Hitch Panel",
+        "Gloss Black Power Folding Side Mirrors",
+        "High Visibility Recovery Hooks"
+      ],
+      "delta_from_prior_year": "MSRP +$1,345 ($48,650 -> $49,995); horsepower: 285 -> 280; torque (lb-ft): 262 -> 258; EPA city/hwy/comb: 18/23/20 -> 18/22/20; Honda Trail Experience (HTX) added; TrailWatch added; Multiview camera added; heated steering wheel added; Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan; seats: Durable Leatherette and Cloth Seats with TrailSport Orange Stiching and Accents -> Durable HondaTex and Cloth Seats with TrailSport Orange Stiching and Accents; ground clearance (in): 8.3 -> 9.6"
+    }
+  },
+  {
+    "id": "2027-passport-trailsport-elite",
+    "year": 2027,
+    "model": "Passport",
+    "trim": "TrailSport Elite",
+    "status": "active",
+    "body_style": "midsize-suv",
+    "msrp_estimate": 53695,
+    "powertrain": {
+      "engine": "3.5L DOHC V6 with Variable Cylinder Management (3,471 cc)",
+      "horsepower": 280,
+      "torque_lb_ft": 258,
+      "transmission": "10-Speed Automatic Transmission (10AT) with shift-by-wire and Paddle Shifters",
+      "drivetrain": "AWD (2nd-gen Intelligent Variable Torque Management i-VTM4, standard)",
+      "mpg_city_hwy_comb": [
+        18,
+        22,
+        20
+      ],
+      "towing_lbs": 5000
+    },
+    "visuals": {
+      "wheel_style": "18 in Berlina Black Machine Face Alloys",
+      "tire_type": "All-terrain 275/60R18 113T",
+      "roof_rails": true,
+      "lower_garnish": "Underbody Skid Plate, High Visibility Recovery Hooks",
+      "exhaust": "None listed",
+      "badges": [],
+      "paint_options": [
+        {
+          "name": "Ash Green Metallic",
+          "code": "G-545M",
+          "hex": "#949e9f",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Crystal Black Pearl",
+          "code": "NH-731P",
+          "hex": "#3c3c3c",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Modern Steel Metallic",
+          "code": "NH-797M",
+          "hex": "#5b5b5b",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sunset Orange",
+          "code": "YR-585",
+          "hex": "#d2592c",
+          "metallic": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "name": "Smoke Blue Pearl",
+          "code": "B-642P",
+          "hex": "#283275",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Platinum White Pearl",
+          "code": "NH-833P",
+          "hex": "#f3f3ee",
+          "metallic": 0.35,
+          "roughness": 0.25
+        },
+        {
+          "name": "Radiant Red Metallic II",
+          "code": "R-580M",
+          "hex": "#8f081c",
+          "metallic": 0.6,
+          "roughness": 0.3
+        },
+        {
+          "name": "Sonic Gray Pearl",
+          "code": "NH-877P",
+          "hex": "#818890",
+          "metallic": 0.35,
+          "roughness": 0.25
+        }
+      ],
+      "interior": {
+        "upholstery": "Black Perforated Leather; Brown Perforated Leather; Gray Perforated Leather",
+        "accent_color": "White ambient lighting",
+        "screen_inches": 12.3
+      }
+    },
+    "features": {
+      "honda_sensing": [
+        "Collision Mitigation Braking System (CMBS) with Advanced Pedestrian Detection",
+        "Road Departure Mitigation System (RDM)",
+        "Forward Collision Warning (FCW)",
+        "Lane Departure Warning (LDW)",
+        "Lane Keeping Assist System (LKAS)",
+        "Adaptive Cruise Control (ACC) with Low-Speed Follow",
+        "Traffic Sign Recognition System (TSR)",
+        "Traffic Jam Assist",
+        "Auto High-Beam Headlights",
+        "Blind Spot Information System (BSI) with Lane Change Assist",
+        "Rear Cross Traffic Monitor (CTM)",
+        "Low Speed Braking Control",
+        "Parking Sensors (front and rear)",
+        "Driver Attention Monitor"
+      ],
+      "tech_highlights": [
+        "12.3-inch touchscreen with wireless Apple CarPlay and Android Auto",
+        "10.2-Inch Digital Instrument Cluster",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Google built-in (3-Months Unlimited Data Plan)",
+        "Alexa Built-In",
+        "Wi-Fi hotspot capability",
+        "Wireless phone charger (Qi)",
+        "Honda Trail Experience (HTX)",
+        "TrailWatch off-road camera views",
+        "Multiview camera system",
+        "Heated steering wheel",
+        "Panoramic moonroof"
+      ],
+      "key_upgrades_over_prior_trim": [
+        "Wheels: 18 in Matte Shark Gray Alloys -> 18 in Berlina Black Machine Face Alloys",
+        "Bose Premium Sound System with 12 Speakers, including Subwoofer",
+        "Perforated Leather with Contrast Stitching and Accents and Black Piping",
+        "Ventilated Front Seats",
+        "Rear Outboard Heated Seats",
+        "Integrated Rear Door Sunshades",
+        "Smart Entry with Walk Away Auto Lock",
+        "Power Lift Tailgate with Hands Free Access and Walk Away Close",
+        "Auto-Dimming Side Mirrors"
+      ],
+      "delta_from_prior_year": "MSRP +$1,045 ($52,650 -> $53,695); horsepower: 285 -> 280; torque (lb-ft): 262 -> 258; EPA city/hwy/comb: 18/23/20 -> 18/22/20; Honda Trail Experience (HTX) added; Google built-in plan: 3-Years Unlimited Data Plan -> 3-Months Unlimited Data Plan; ground clearance (in): 8.3 -> 9.6; wheel name now '18 in Berlina Black Machine Face Alloys' (was '18 in Berlina Black w/Machine-Finish Alloys')"
+    }
+  }
+]
