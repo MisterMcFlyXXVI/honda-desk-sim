@@ -15,7 +15,8 @@ export const PART = {
   badges: 'badges',
 } as const;
 
-export const MAT_PAINT = 'MAT_Paint';
+/** Shared paint material: `MAT_Paint` in the procedural bake, `body_paint` in optimized Sketchfab imports. */
+export const MAT_PAINT_NAMES: readonly string[] = ['MAT_Paint', 'body_paint'];
 export const MAT_GLASS = 'MAT_Glass';
 export const MOUNTS = ['FL', 'FR', 'RL', 'RR'] as const;
 export type MountId = (typeof MOUNTS)[number];
@@ -38,7 +39,7 @@ function eachMaterial(root: THREE.Object3D, fn: (m: THREE.Material) => void): vo
 export function applyPaint(root: THREE.Object3D, paint: PaintFinish): void {
   const color = new THREE.Color(paint.hex);
   eachMaterial(root, (m) => {
-    if (m.name !== MAT_PAINT || !(m instanceof THREE.MeshStandardMaterial)) return;
+    if (!MAT_PAINT_NAMES.includes(m.name) || !(m instanceof THREE.MeshStandardMaterial)) return;
     m.color.copy(color);
     m.metalness = paint.metallic;
     m.roughness = paint.roughness;

@@ -140,7 +140,9 @@ export class ShowroomScene {
       return;
     }
     const wheelPack = wheelPackFor(sel.vehicle).id;
-    const [carSrc, wheelSrc] = await Promise.all([this.asset(`${file}`), this.asset(`${wheelPack}.glb`)]);
+    const carSrc = await this.asset(file);
+    // Imported (Sketchfab) cars have their own baked wheels and no mount nodes: only procedural cars swap packs.
+    const wheelSrc = getMount(carSrc, 'FL') ? await this.asset(`${wheelPack}.glb`) : null;
     if (this.disposed || token !== this.loadToken) return; // a newer selection superseded this one
 
     const swapped = this.car !== carSrc;
@@ -162,7 +164,7 @@ export class ShowroomScene {
         }
       });
     }
-    this.mountWheels(wheelSrc);
+    if (wheelSrc) this.mountWheels(wheelSrc);
     if (swapped) this.measure();
     applyPaint(this.car!, { hex: sel.paint.hex, metallic: sel.paint.metallic, roughness: sel.paint.roughness });
     const t = togglesFor(sel.vehicle);

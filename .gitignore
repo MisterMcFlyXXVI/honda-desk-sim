@@ -4,3 +4,7 @@ screenshots
 *.local
 .DS_Store
 *.blend1
+
+# Raw downloads (licensed third-party content). Only the credits file is tracked.
+raw_models/*
+!raw_models/CREDITS.md

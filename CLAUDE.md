@@ -65,6 +65,9 @@ Files: `crv_2027.glb`, `civic_sedan_2027.glb`, `passport_2027.glb` (2026 trims r
 
 Names are case-sensitive; no spaces, no Blender `.001` suffixes (the bake script validates this, plus normals and baked AO, after every export). Add new names to `src/three/naming.ts`, the bake script and this table together. Catalog -> asset mapping (which GLB, which wheel pack, which parts are on) lives in `src/three/catalogModel.ts`; wheel packs that only approximate the real wheel are flagged `exact: false`.
 
+### Real (Sketchfab) car models
+Optional replacement of the procedural cars with real models: `export SKETCHFAB_API_TOKEN=...` (sketchfab.com/settings/password), `npm run models:fetch` (writes git-ignored `raw_models/` plus `raw_models/CREDITS.md`), then `npm run models:optimize` (`scripts/bpy/optimize_imported_car.py`: decimate to ~22k tris, real-world scale, nose to +Z, tires on Y=0, paint material renamed `body_paint`, textures <= 1024 px). Outputs overwrite `public/models/{crv,passport,civic_sedan}_2027.glb`, list themselves in `public/models/imported.json` (the procedural bake then skips them) and copy the credits to `public/models/CREDITS.md`, which must ship with the files (CC-BY attribution). Imported cars keep their own baked wheels and have none of the `mount_*` / `roof_rails` / `skid_garnish` / `exhaust` nodes, so wheel swapping and part toggles are silent no-ops for them; paint swapping works through `body_paint` (`MAT_PAINT_NAMES` in `naming.ts`). Only use licenses that allow redistribution (the fetch script defaults to CC0 / CC-BY / CC-BY-SA).
+
 ## Visual verification of 3D changes (required)
 Type-checks do not catch a black canvas, wrong colors, or a car out of frame. After ANY change to `src/three/`, lighting, materials, paints, models, or layout CSS:
 1. `npm run build && npm run preview` (leave running)

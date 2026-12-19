@@ -905,8 +905,21 @@ def bake_stage(filename):
     return validate(path, ['floor', 'turntable', 'window_frame', 'sun_patches'])
 
 
+def imported_files():
+    """Files produced by optimize_imported_car.py (real Sketchfab models). The procedural bake must not clobber them."""
+    f = os.path.join(OUT_DIR, 'imported.json')
+    if not os.path.exists(f):
+        return set()
+    with open(f) as fh:
+        return set(json.load(fh))
+
+
 def main():
-    jobs = [(k, lambda k=k: bake_car(k, f'{k}.glb')) for k in SPECS]
+    skip = imported_files()
+    jobs = [(k, lambda k=k: bake_car(k, f'{k}.glb')) for k in SPECS if f'{k}.glb' not in skip]
+    for k in SPECS:
+        if f'{k}.glb' in skip:
+            print(f'skipped {k}.glb (imported model, listed in imported.json)')
     jobs += [(k, lambda k=k, v=v: bake_wheel(f'{k}.glb', v)) for k, v in WHEEL_PACKS.items()]
     jobs.append(('showroom_stage', lambda: bake_stage('showroom_stage.glb')))
     for name, fn in jobs:
