@@ -1,0 +1,90 @@
+name: Fetch and optimize Sketchfab models
+
+# Manual run only. Downloads the CR-V / Passport / Civic Sedan models from Sketchfab, decimates and normalizes
+# them in headless Blender, and commits the results to the branch you ran the workflow on:
+#   public/models/{crv,passport,civic_sedan}_2027.glb, public/models/imported.json, public/models/CREDITS.md
+# Needs a repository secret named SKETCHFAB_API_TOKEN (Settings -> Secrets and variables -> Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      licenses:
+        description: 'Allowed Sketchfab licenses (comma separated slugs). CC-BY needs the credits file this job commits.'
+        default: 'cc0,by,by-sa'
+        required: true
+      passport_uid:
+        description: 'Optional: pin a specific Sketchfab model UID for the Passport (blank = built-in default, then search)'
+        required: false
+
+permissions:
+  contents: write
+
+# Serialize with the procedural bake workflow so the two never push at the same time.
+concurrency:
+  group: bake-models-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/bpy/requirements.txt
+
+      - name: System libraries Blender links against
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 unzip
+
+      - name: Install Blender (bpy)
+        run: python -m pip install -r scripts/bpy/requirements.txt
+
+      - name: Download models from Sketchfab
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          LICENSES: ${{ inputs.licenses }}
+          PASSPORT_UID: ${{ inputs.passport_uid }}
+        run: |
+          if [ -z "$SKETCHFAB_API_TOKEN" ]; then
+            echo "::error::Repository secret SKETCHFAB_API_TOKEN is not set. Add it under Settings -> Secrets and variables -> Actions (token from https://sketchfab.com/settings/password)."
+            exit 1
+          fi
+          args=(--licenses "$LICENSES")
+          if [ -n "$PASSPORT_UID" ]; then args+=(--uid "passport=$PASSPORT_UID"); fi
+          npm run models:fetch -- "${args[@]}"
+
+      - name: Optimize in Blender (decimate, scale, orient, tag body_paint)
+        run: npm run models:optimize
+
+      - name: Summary
+        run: |
+          {
+            echo "### Imported models"
+            echo
+            cat public/models/CREDITS.md
+            echo
+            echo '```json'
+            cat public/models/imported.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          ls -l public/models/*.glb
+
+      - name: Commit and push results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/models/crv_2027.glb public/models/passport_2027.glb public/models/civic_sedan_2027.glb \
+                  public/models/imported.json public/models/CREDITS.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Import and optimize Sketchfab car models (CI)"
+            git push
+          fi
