@@ -105,3 +105,28 @@ button { font: inherit; color: inherit; }
 }
 .tabbar button { min-height: 52px; border: 0; background: none; color: var(--dim); font-size: 13px; font-weight: 700; }
 .tabbar button.on { color: #fff; box-shadow: inset 0 2px 0 var(--red); }
+
+/* Camera presets: solid chips pinned to the bottom of the 3D canvas (>= 44px touch targets). */
+.cam-presets {
+  position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom) * 0);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.cam-presets button {
+  min-height: 44px; padding: 0 2px;
+  border: 1px solid #0003; border-radius: 12px;
+  background: #14181df0; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.15;
+}
+.cam-presets button.on { background: var(--red); border-color: var(--red); }
+
+/* My Garage */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field select {
+  min-height: 44px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit;
+}
+.sw-title { margin-bottom: 6px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); }
+.sw.on { border-color: #fff; box-shadow: 0 0 0 2px var(--red); }
+.specs { margin: 12px 0 0; padding-left: 18px; color: var(--dim); font-size: 13px; }
+.specs em { color: var(--warn); font-style: normal; }

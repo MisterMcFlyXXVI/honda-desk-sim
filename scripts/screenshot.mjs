@@ -34,7 +34,9 @@ page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
 
 await page.goto(url);
 await page.waitForSelector('[data-testid="showroom-canvas"][data-ready="true"]', { timeout: 20000 });
-await page.waitForTimeout(500); // let a few frames render
+// The car + wheels load asynchronously after the first frame: wait for them, then let the camera tween finish.
+await page.waitForSelector('[data-testid="showroom-canvas"][data-vehicle]', { timeout: 30000 });
+await page.waitForTimeout(1500);
 
 // Sanity: the canvas region of a real screenshot must contain several distinct colors (not blank/black).
 // (Reading the WebGL buffer directly would be blank without preserveDrawingBuffer, so analyze a screenshot.)
@@ -64,6 +66,24 @@ await page.getByRole('tab', { name: 'My Desk' }).click();
 await shot('06-my-desk');
 await page.getByRole('tab', { name: 'My Garage' }).click();
 await shot('07-my-garage');
+
+// Every showable model on the hero camera, then every camera preset on the first model.
+const canvas = page.locator('[data-testid="showroom-canvas"]');
+const pick = async (id) => {
+  await page.locator('select').selectOption(id);
+  await page.waitForFunction((v) => document.querySelector('[data-testid="showroom-canvas"]').dataset.vehicle === v, id);
+};
+for (const id of ['2027-civic-sedan-sport-touring-hybrid', '2027-passport-trailsport', '2027-cr-v-trailsport-hybrid']) {
+  await pick(id);
+  await page.getByRole('button', { name: 'Hero 3/4' }).click();
+  await page.waitForTimeout(1300);
+  await canvas.screenshot({ path: `${out}/model-${id}.png` });
+}
+for (const label of ['Front DRL', 'Wheels/Profile', 'Rear/Hatch']) {
+  await page.getByRole('button', { name: label }).click();
+  await page.waitForTimeout(1300);
+  await canvas.screenshot({ path: `${out}/camera-${label.replace(/\W/g, '')}.png` });
+}
 
 await browser.close();
 if (problems.length) {

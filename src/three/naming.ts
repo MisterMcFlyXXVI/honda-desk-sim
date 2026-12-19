@@ -1,60 +1,58 @@
 import * as THREE from 'three';
 
 /**
- * GLB node/material naming contract. See CLAUDE.md ("GLB naming conventions").
- * Blender scripts in scripts/bpy/ and the runtime helpers below both depend on these prefixes.
+ * GLB node / material naming contract. See CLAUDE.md ("GLB naming conventions").
+ * `scripts/bpy/bake_honda_fleet.py` produces these names and validates them after export.
  */
-export const NAME = {
-  body: 'BODY_', // BODY_Hood, BODY_Door_FL ... (painted via MAT_Paint)
-  glass: 'GLASS_',
-  light: 'LIGHT_',
-  wheelSet: 'WHEEL_SET_', // WHEEL_SET_Stock, WHEEL_SET_Sport (swappable groups)
-  wheel: 'WHEEL_', // WHEEL_FL / WHEEL_FR / WHEEL_RL / WHEEL_RR inside a set
-  trim: 'TRIM_', // TRIM_Spoiler ... (toggle by .visible)
-  matPaint: 'MAT_Paint',
+export const PART = {
+  bodyPaint: 'body_paint',
+  glass: 'glass',
+  mirrors: 'mirrors',
+  roofRails: 'roof_rails',
+  skidGarnish: 'skid_garnish',
+  exhaust: 'exhaust',
+  headlightsDrl: 'headlights_drl',
+  badges: 'badges',
 } as const;
 
-export const WHEEL_POSITIONS = ['FL', 'FR', 'RL', 'RR'] as const;
+export const MAT_PAINT = 'MAT_Paint';
+export const MAT_GLASS = 'MAT_Glass';
+export const MOUNTS = ['FL', 'FR', 'RL', 'RR'] as const;
+export type MountId = (typeof MOUNTS)[number];
 
-function collect(root: THREE.Object3D, prefix: string): THREE.Object3D[] {
-  const out: THREE.Object3D[] = [];
-  root.traverse((o) => {
-    if (o.name.startsWith(prefix)) out.push(o);
-  });
-  return out;
+export interface PaintFinish {
+  /** sRGB hex. Passed to THREE.Color as-is; three converts to linear. Never pre-linearize. */
+  hex: string;
+  metallic: number;
+  roughness: number;
 }
 
-/** Every mesh whose material is the shared paint material gets this color. */
-export function applyPaint(root: THREE.Object3D, hex: string): void {
-  const color = new THREE.Color(hex); // hex is sRGB; Color converts to linear working space
+function eachMaterial(root: THREE.Object3D, fn: (m: THREE.Material) => void): void {
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
-    const mats = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of mats) {
-      if (m.name === NAME.matPaint && 'color' in m) (m as THREE.MeshStandardMaterial).color.copy(color);
-    }
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) fn(m);
   });
 }
 
-export function listWheelSets(root: THREE.Object3D): string[] {
-  return collect(root, NAME.wheelSet).map((o) => o.name.slice(NAME.wheelSet.length));
+/** Recolor every mesh that uses the shared paint material (body, mirrors, ...). The baked clearcoat stays. */
+export function applyPaint(root: THREE.Object3D, paint: PaintFinish): void {
+  const color = new THREE.Color(paint.hex);
+  eachMaterial(root, (m) => {
+    if (m.name !== MAT_PAINT || !(m instanceof THREE.MeshStandardMaterial)) return;
+    m.color.copy(color);
+    m.metalness = paint.metallic;
+    m.roughness = paint.roughness;
+  });
 }
 
-/** Show exactly one wheel set. Returns false if the set does not exist. */
-export function setWheelSet(root: THREE.Object3D, setName: string): boolean {
-  const sets = collect(root, NAME.wheelSet);
-  if (!sets.some((s) => s.name === NAME.wheelSet + setName)) return false;
-  for (const s of sets) s.visible = s.name === NAME.wheelSet + setName;
-  return true;
-}
-
-export function listTrims(root: THREE.Object3D): string[] {
-  return collect(root, NAME.trim).map((o) => o.name.slice(NAME.trim.length));
-}
-
-export function setTrim(root: THREE.Object3D, trimName: string, on: boolean): boolean {
-  const node = root.getObjectByName(NAME.trim + trimName);
+/** Show/hide a named child (roof_rails, skid_garnish, exhaust, ...). Returns false if the GLB lacks it. */
+export function setPart(root: THREE.Object3D, name: string, visible: boolean): boolean {
+  const node = root.getObjectByName(name);
   if (!node) return false;
-  node.visible = on;
+  node.visible = visible;
   return true;
+}
+
+export function getMount(root: THREE.Object3D, id: MountId): THREE.Object3D | undefined {
+  return root.getObjectByName(`mount_${id}`);
 }

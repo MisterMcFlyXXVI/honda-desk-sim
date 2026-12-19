@@ -1,0 +1,70 @@
+name: Bake Honda models
+
+# Regenerates every GLB in public/models/ from scripts/bpy/bake_honda_fleet.py (headless Blender).
+# - Pull requests: bake + upload the GLBs as a workflow artifact only (never pushes).
+# - Pushes / manual runs: if any GLB changed, commit it back to the same branch.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/bpy/**'
+      - '.github/workflows/bake-models.yml'
+  push:
+    paths:
+      - 'scripts/bpy/**'
+      - '.github/workflows/bake-models.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bake-models-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      # Blender 5.x ships its Python module as the `bpy` wheel (same Blender core, no GUI needed).
+      # It requires CPython 3.13, which is why the version is pinned here and in the cache key.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/bpy/requirements.txt
+
+      - name: System libraries Blender links against
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0
+
+      - name: Install Blender (bpy)
+        run: python -m pip install -r scripts/bpy/requirements.txt
+
+      - name: Bake GLBs (validates node names, normals and baked AO after export)
+        run: python scripts/bpy/bake_honda_fleet.py --out public/models
+
+      - name: List results
+        run: ls -l public/models/*.glb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: honda-models
+          path: public/models/*.glb
+          if-no-files-found: error
+
+      - name: Commit updated GLBs
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/models/*.glb
+          if git diff --cached --quiet; then
+            echo "GLBs unchanged; nothing to commit."
+          else
+            git commit -m "Bake Honda models (CI)"
+            git push
+          fi

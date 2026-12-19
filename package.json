@@ -9,7 +9,8 @@
     "preview": "vite preview --host --port 4173",
     "typecheck": "tsc --noEmit",
     "shot": "node scripts/screenshot.mjs",
-    "validate:catalog": "node scripts/validate-catalog.mjs"
+    "validate:catalog": "node scripts/validate-catalog.mjs",
+    "bake": "python3 scripts/bpy/bake_honda_fleet.py --out public/models"
   },
   "dependencies": {
     "react": "^19.3.1",
