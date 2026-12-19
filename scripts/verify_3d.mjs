@@ -30,6 +30,17 @@ await carShot('02-crv-trailsport-ash-green-wheels', CR_V, { paint: 'G-545M', cam
 await carShot('03-civic-sedan-sport-l-hero', '2027-civic-sedan-sport-l', { camera: 'hero' });
 await carShot('04-passport-trailsport-hero', '2027-passport-trailsport', { camera: 'hero' });
 
+// Wave 2 models mapped to existing GLB fallbacks (coupe/sedan -> civic, SUV/van -> crv, 3-row/truck -> passport).
+const WAVE2 = [
+  ['09-wave2-prelude-coupe-hero', '2027-prelude-hybrid'],
+  ['10-wave2-hr-v-ex-l-awd-hero', '2027-hr-v-ex-l-awd'],
+  ['11-wave2-odyssey-elite-hero', '2027-odyssey-elite'],
+  ['12-wave2-ridgeline-trailsport-hero', '2026-ridgeline-trailsport'],
+  ['13-wave2-pilot-trailsport-elite-hero', '2027-pilot-trailsport-elite'],
+  ['14-wave2-accord-touring-hybrid-hero', '2027-accord-touring-hybrid'],
+];
+for (const [file, vehicle] of WAVE2) await carShot(file, vehicle, { camera: 'hero' });
+
 // 5: Walkaround multiple-choice pop-up in the drawer. 6: Price Match worksheet card (two seeds: different quotes).
 await open(page, q({ seed: 3, stage: 'WALKAROUND', vehicle: CR_V, paint: 'G-545M' }), CR_V);
 const choices = await page.locator('[data-testid="walkaround-popup"] .choice').count();

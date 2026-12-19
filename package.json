@@ -12,7 +12,7 @@
     "validate:catalog": "node scripts/validate-catalog.mjs",
     "bake": "python3 scripts/bpy/bake_honda_fleet.py --out public/models",
     "models:fetch": "node scripts/fetch_sketchfab_models.mjs",
-    "models:optimize": "python3 scripts/bpy/optimize_imported_car.py --in raw_models/crv.glb --out public/models/crv_2027.glb --kind crv && python3 scripts/bpy/optimize_imported_car.py --in raw_models/passport.glb --out public/models/passport_2027.glb --kind passport && python3 scripts/bpy/optimize_imported_car.py --in raw_models/civic_sedan.glb --out public/models/civic_sedan_2027.glb --kind civic_sedan && cp raw_models/CREDITS.md public/models/CREDITS.md",
+    "models:optimize": "python3 scripts/bpy/optimize_imported_car.py --all --raw-dir raw_models --out-dir public/models && cp raw_models/CREDITS.md public/models/CREDITS.md",
     "test": "vitest run",
     "verify:3d": "node scripts/verify_3d.mjs"
   },

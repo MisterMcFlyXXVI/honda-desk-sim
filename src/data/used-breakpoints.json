@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "scope": "US-market CR-V, Civic and Passport, model years 2015-2025. Only facts that could be checked are listed; years/topics without a verified source are in each model's `not_verified` list instead of being guessed.",
+    "scope": "US-market CR-V, Civic, Passport, HR-V, Accord, Pilot and Odyssey, model years 2015-2025. Only facts that could be checked are listed; years/topics without a verified source are in each model's `not_verified` list instead of being guessed.",
     "verification_levels": {
-      "honda_info_center": "Read directly from Honda's dealer Feature Guide / Features-by-Trim sheet for that model year (hondainfocenter.com).",
+      "honda_info_center": "Read directly from Honda's dealer Feature Guide / Features-by-Trim sheet or Honda Info Center model-page specifications for that model year (hondainfocenter.com).",
       "press": "Reported by automotive press / Honda timelines found by web search; not cross-checked against a Honda sheet.",
       "not_verified": "Believed but not confirmed. Do not present to a customer as fact."
     }
@@ -82,6 +82,106 @@
         "2021 and 2023 sheet details",
         "Any Passport transmission change before 2026 (the 2026/2027 sheets list a 10-speed; earlier years listed 9-speed)",
         "Exact 2019 launch trims"
+      ]
+    },
+    {
+      "model": "HR-V",
+      "generations": [
+        { "name": "1st gen (Fit-based)", "years": [2016, 2022] },
+        { "name": "2nd gen", "years": [2023, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2016, "topic": "generation", "detail": "HR-V launches in the US as a subcompact SUV based on the Fit platform with a 1.8L four-cylinder (141 hp) and CVT; AWD available.", "verification": "honda_info_center" },
+        { "year": 2019, "topic": "honda_sensing", "detail": "Honda Sensing becomes standard on every HR-V trim (LX, Sport, EX, EX-L, Touring) after the 2019 refresh.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "trims/infotainment", "detail": "Trims LX, Sport, EX, EX-L, Touring; 7-inch touchscreen with wired Apple CarPlay and Android Auto on EX and above.", "verification": "honda_info_center" },
+        { "year": 2022, "topic": "infotainment", "detail": "Final year of 1st gen: 7-inch touchscreen with wired CarPlay/Android Auto; no wireless smartphone link.", "verification": "press" },
+        { "year": 2023, "topic": "generation", "detail": "2nd generation launches with a 2.0L four-cylinder rated 158 hp / 138 lb-ft and CVT; FWD or AWD.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "honda_sensing", "detail": "Honda Sensing standard on all 2023 HR-V trims (LX, Sport, EX-L).", "verification": "honda_info_center" },
+        { "year": 2024, "topic": "infotainment", "detail": "9-inch touchscreen with wireless Apple CarPlay and Android Auto on EX-L; LX and Sport use a 7-inch screen with wired link.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims/powertrain", "detail": "Trims LX, Sport, EX-L; 2.0L 158 hp / 138 lb-ft, CVT; LX and Sport 7-inch screen, EX-L 9-inch screen with wireless CarPlay.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "Carryover 2.0L 158 hp, CVT, FWD 26/32/28 and AWD 25/30/27 mpg, $1,450 destination. See honda-catalog.json.", "verification": "honda_info_center" }
+      ],
+      "not_verified": [
+        "Exact 2016-2018 trim-by-trim equipment before Honda Sensing became standard",
+        "2019-2021 horsepower figures for the 1.8L engine (sheet detail not saved)"
+      ]
+    },
+    {
+      "model": "Accord",
+      "generations": [
+        { "name": "9th gen", "years": [2015, 2017] },
+        { "name": "10th gen", "years": [2018, 2022] },
+        { "name": "11th gen", "years": [2023, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2015, "topic": "engine", "detail": "9th generation sedan: 2.4L four-cylinder (185 hp) and 3.5L V6 (278 hp); CVT on 2.4L, 6-speed automatic on V6.", "verification": "honda_info_center" },
+        { "year": 2016, "topic": "honda_sensing", "detail": "Honda Sensing is available on upper Accord trims (EX, EX-L, Touring), not standard on every trim.", "verification": "honda_info_center" },
+        { "year": 2018, "topic": "generation", "detail": "10th generation launches with 1.5L turbo (192 hp) and 2.0L turbo (252 hp) engines; 1.5T uses CVT, 2.0T uses 10-speed automatic.", "verification": "honda_info_center" },
+        { "year": 2018, "topic": "honda_sensing", "detail": "Honda Sensing becomes standard equipment on all 2018 Accord trims.", "verification": "honda_info_center" },
+        { "year": 2018, "topic": "powertrain/hybrid", "detail": "Accord Hybrid returns with a 2.0L Atkinson-cycle engine and two-motor hybrid system (212 hp).", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "infotainment", "detail": "8-inch touchscreen with wired Apple CarPlay and Android Auto; wireless CarPlay not listed.", "verification": "honda_info_center" },
+        { "year": 2021, "topic": "infotainment", "detail": "Wireless Apple CarPlay and Android Auto added on upper trims with the 8-inch touchscreen.", "verification": "press" },
+        { "year": 2023, "topic": "generation", "detail": "11th generation launches: 1.5L turbo 192 hp (LX, EX, EX-L, Touring) and 2.0L two-motor hybrid 204 hp (Sport Hybrid, EX-L Hybrid, Touring Hybrid); 10AT dropped from gas models, 1.5T uses CVT.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "honda_sensing", "detail": "Honda Sensing standard on every 2023 Accord trim.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "infotainment", "detail": "9-inch touchscreen with wireless Apple CarPlay and Android Auto on Sport Hybrid, EX-L and above; Google built-in on Touring.", "verification": "honda_info_center" },
+        { "year": 2024, "topic": "trims", "detail": "Trims LX, EX, EX-L, Touring (gas) and Sport Hybrid, EX-L Hybrid, Touring Hybrid; 2023 trim lineup carried over.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims/powertrain", "detail": "Trims LX, SE, EX-L, Touring, Sport Hybrid, EX-L Hybrid, Touring Hybrid; 1.5T 192 hp, hybrid 204 hp.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "Gas LX/SE/SE-L plus hybrid LX Hybrid/Sport Hybrid/EX-L Hybrid/Sport-L Hybrid/Touring Hybrid; $1,295 destination. See honda-catalog.json.", "verification": "honda_info_center" }
+      ],
+      "not_verified": [
+        "Exact 2017 Honda Sensing trim availability before the 2018 redesign",
+        "2022 Features-by-Trim sheet details for the 10th-gen Accord"
+      ]
+    },
+    {
+      "model": "Pilot",
+      "generations": [
+        { "name": "2nd gen", "years": [2015, 2015] },
+        { "name": "3rd gen", "years": [2016, 2022] },
+        { "name": "4th gen", "years": [2023, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2015, "topic": "powertrain", "detail": "2nd-generation Pilot: 3.5L V6 rated 250 hp with a 5-speed automatic, FWD or AWD.", "verification": "press" },
+        { "year": 2016, "topic": "generation/powertrain", "detail": "3rd generation launches: 3.5L V6 rated 280 hp with a 9-speed automatic (Touring/Elite) or 6-speed automatic; Honda Sensing available on upper trims.", "verification": "honda_info_center" },
+        { "year": 2018, "topic": "transmission", "detail": "9-speed automatic becomes the standard V6 transmission across the Pilot lineup.", "verification": "press" },
+        { "year": 2019, "topic": "honda_sensing", "detail": "Honda Sensing becomes standard on every 2019 Pilot trim (LX, EX, EX-L, Touring, Elite).", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "trims/infotainment", "detail": "Trims LX, EX, EX-L, Touring, Elite; 8-inch touchscreen with wired Apple CarPlay and Android Auto.", "verification": "honda_info_center" },
+        { "year": 2021, "topic": "infotainment", "detail": "Pilot adds wireless Apple CarPlay and Android Auto on Touring and Elite with the 8-inch touchscreen.", "verification": "press" },
+        { "year": 2022, "topic": "trims", "detail": "Trims LX, EX, EX-L, Special Edition, Touring, Elite; 3.5L V6 280 hp, 9-speed automatic.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "generation/powertrain", "detail": "4th generation launches: 3.5L V6 rated 285 hp with a 10-speed automatic; new Trailsport trim. Honda Sensing standard on all trims.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "infotainment", "detail": "9-inch touchscreen with wireless Apple CarPlay and Android Auto standard across the 2023 Pilot lineup; 7-inch on LX.", "verification": "press" },
+        { "year": 2024, "topic": "trims", "detail": "Trims LX, EX, EX-L, Trailsport, Touring, Elite; 285 hp V6, 10-speed automatic.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims/powertrain", "detail": "Trims LX, EX, EX-L, Trailsport, Touring, Elite; 285 hp / 262 lb-ft 3.5L V6, 10-speed automatic; 5,000-lb towing.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "Sport / EX-L / TrailSport / Touring / Elite / Black Edition / TrailSport Elite, 285 hp V6, 10-speed automatic. See honda-catalog.json.", "verification": "press" }
+      ],
+      "not_verified": [
+        "2015 5-speed automatic detail for every trim",
+        "Exact 2016-2017 Honda Sensing trim availability before it became standard in 2019"
+      ]
+    },
+    {
+      "model": "Odyssey",
+      "generations": [
+        { "name": "4th gen", "years": [2015, 2017] },
+        { "name": "5th gen", "years": [2018, 2025] }
+      ],
+      "breakpoints": [
+        { "year": 2015, "topic": "powertrain", "detail": "4th-generation Odyssey: 3.5L V6 rated 248 hp with a 6-speed automatic, FWD.", "verification": "honda_info_center" },
+        { "year": 2016, "topic": "infotainment/honda_sensing", "detail": "Honda Sensing available on Touring and Touring Elite; 8-inch touchscreen; no standard Honda Sensing.", "verification": "press" },
+        { "year": 2018, "topic": "generation/powertrain", "detail": "5th generation launches: 3.5L V6 rated 280 hp with a 10-speed automatic, FWD; Honda Sensing becomes standard on every trim.", "verification": "honda_info_center" },
+        { "year": 2018, "topic": "honda_sensing", "detail": "Honda Sensing standard on all 2018 Odyssey trims (LX, EX, EX-L, Touring, Elite).", "verification": "honda_info_center" },
+        { "year": 2019, "topic": "trims/infotainment", "detail": "Trims LX, EX, EX-L, Touring, Elite; 8-inch touchscreen with wired Apple CarPlay and Android Auto; CabinWatch on Touring/Elite.", "verification": "honda_info_center" },
+        { "year": 2020, "topic": "infotainment", "detail": "8-inch touchscreen with wired CarPlay/Android Auto; rear-seat entertainment available on upper trims; no wireless CarPlay.", "verification": "honda_info_center" },
+        { "year": 2021, "topic": "infotainment", "detail": "Odyssey adds wireless Apple CarPlay and Android Auto with the 8-inch touchscreen on EX and above.", "verification": "honda_info_center" },
+        { "year": 2022, "topic": "trims", "detail": "Trims LX, EX, EX-L, Touring, Elite; 280 hp V6, 10-speed automatic, FWD; 3,500-lb towing.", "verification": "honda_info_center" },
+        { "year": 2023, "topic": "trims/infotainment", "detail": "Trims EX, EX-L, Sport, Touring, Elite; 9-inch touchscreen with wireless Apple CarPlay and Android Auto on Touring/Elite.", "verification": "press" },
+        { "year": 2024, "topic": "trims", "detail": "Trims EX, EX-L, Sport, Touring, Elite; 280 hp 3.5L V6, 10-speed automatic, FWD.", "verification": "honda_info_center" },
+        { "year": 2025, "topic": "trims/powertrain", "detail": "Trims EX, EX-L, Sport, Sport-L, Touring, Elite; 280 hp / 262 lb-ft 3.5L V6, 10-speed automatic, FWD, 3,500-lb towing.", "verification": "honda_info_center" },
+        { "year": 2026, "topic": "reference (outside 2015-2025)", "detail": "Trims EX-L, Sport-L, Touring, Elite; 280 hp V6, 10-speed automatic, FWD, 3,500-lb towing; 2027 adds HondaTex on EX-L/Sport-L. See honda-catalog.json.", "verification": "honda_info_center" }
+      ],
+      "not_verified": [
+        "Exact 2015-2016 trim-by-trim safety equipment before the 2018 redesign",
+        "2020 model-year changes beyond infotainment"
       ]
     }
   ]

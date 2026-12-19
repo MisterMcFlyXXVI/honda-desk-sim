@@ -1,11 +1,14 @@
 // Download free, downloadable Honda models from Sketchfab (Data API v3) into raw_models/.
 //
 //   export SKETCHFAB_API_TOKEN=...        # sketchfab.com/settings/password -> "API token"
-//   node scripts/fetch_sketchfab_models.mjs [--only crv passport civic_sedan]
-//        [--licenses cc0,by,by-sa]         allowed license slugs (default; NC/ND are excluded)
+//   node scripts/fetch_sketchfab_models.mjs [--only crv passport civic_sedan hrv accord pilot odyssey]
+//        [--licenses cc0,by,by-sa]         allowed license slugs for the core models (default; NC/ND are excluded)
 //        [--uid crv=<uid> passport=<uid>]  pin a specific model instead of searching
 //        [--pick crv=2]                    take the 2nd search candidate instead of the 1st
 //        [--list]                          only print candidates, download nothing
+//
+// Wave 2 models (hrv, accord, pilot, odyssey) accept cc0,by,by-sa,by-nc,free-st and are optional:
+// when one cannot be found the script logs a warning and skips it, and exits 0 so the other models keep going.
 //
 // Output: raw_models/<key>.glb (or raw_models/<key>/scene.gltf when Sketchfab only offers a glTF zip),
 // raw_models/manifest.json and raw_models/CREDITS.md (creator + license + source URL for every model).
@@ -61,6 +64,50 @@ const TARGETS = {
     // Reject hatch/coupe/Type R/Si bodies and other generations.
     reject: /(lego|toy|wheel only|rim|interior only|concept|hatch|coupe|type[- ]?r|\bsi\b|2016|2017|2018|2019|2020|2021|2015|2014|2013|2012|1\d{3})/i,
   },
+  // ---- Wave 2 (optional): a missing model is skipped with a warning, never a hard failure. ----
+  hrv: {
+    label: '2023-2027 Honda HR-V (US spec)',
+    optional: true,
+    licenses: ['cc0', 'by', 'by-sa', 'by-nc', 'free-st'],
+    queries: ['Honda HR-V US-Spec', 'Honda HR-V', '2026 Honda HR-V', '2025 Honda HR-V'],
+    name: /hr-?v/i,
+    prefer: [/2026/, /2025/, /2024/, /2023/, /us[- ]?spec/i],
+    // Reject the 1st generation (2016-2022) and non-US market names/builds.
+    reject: /(lego|toy|wheel only|rim|interior only|concept|vezel|2015|2016|2017|2018|2019|2020|2021|2022)/i,
+  },
+  accord: {
+    label: '2023-2027 Honda Accord',
+    uids: ['426650a51329462b90630d0c6b7f4864'], // pinned; search fallback if unavailable
+    optional: true,
+    licenses: ['cc0', 'by', 'by-sa', 'by-nc', 'free-st'],
+    queries: ['Honda Accord 11th gen', 'Honda Accord', '2026 Honda Accord', '2025 Honda Accord'],
+    name: /accord/i,
+    prefer: [/2026/, /2025/, /2024/, /2023/, /11th/i],
+    // Reject 8th/9th/10th generation (pre-2023) and non-car props.
+    reject: /(lego|toy|wheel only|rim|interior only|concept|8th|9th|10th|200[89]|201\d|202[0-2])/i,
+  },
+  pilot: {
+    label: '2023-2027 Honda Pilot',
+    uids: ['29a81813b84c4f4190c43132476f9b20'], // pinned; search fallback if unavailable
+    optional: true,
+    licenses: ['cc0', 'by', 'by-sa', 'by-nc', 'free-st'],
+    queries: ['Honda Pilot', '2026 Honda Pilot', '2025 Honda Pilot', 'Honda Pilot TrailSport'],
+    name: /pilot/i,
+    prefer: [/2026/, /2025/, /2024/, /2023/, /trailsport/i],
+    // Reject pre-2023 generations and non-car props.
+    reject: /(lego|toy|wheel only|rim|interior only|concept|200\d|201\d|202[0-2])/i,
+  },
+  odyssey: {
+    label: '2018-2027 Honda Odyssey',
+    uids: ['df38e59596d64cebaeb62abc38c9136f'], // pinned; search fallback if unavailable
+    optional: true,
+    licenses: ['cc0', 'by', 'by-sa', 'by-nc', 'free-st'],
+    queries: ['Honda Odyssey Sport-L 2026', 'Honda Odyssey 2018', 'Honda Odyssey'],
+    name: /odyssey/i,
+    // 5th generation (2018-2027); the 2018 fallback query is the same body.
+    prefer: [/2026/, /2025/, /2024/, /2023/, /sport[- ]?l/i, /2018/],
+    reject: /(lego|toy|wheel only|rim|interior only|concept|200\d|201[0-7])/i,
+  },
 };
 
 // ---- args -------------------------------------------------------------------------------------
@@ -93,7 +140,8 @@ async function api(path, init = {}) {
   return res.json();
 }
 
-const licenseOk = (m) => allowed.has(m.license?.slug ?? '');
+const targetLicenses = (target) => new Set(target.licenses ?? [...allowed]);
+const licenseOk = (m, licenses) => licenses.has(m.license?.slug ?? '');
 const describe = (m) =>
   `${m.name} | ${m.user?.displayName ?? '?'} | ${m.license?.slug ?? m.license?.label ?? 'no license'} | ${m.faceCount ?? '?'} faces | ${m.uid}`;
 
@@ -108,7 +156,7 @@ function score(target, m) {
   return s;
 }
 
-async function candidates(key, target) {
+async function candidates(key, target, licenses) {
   const seen = new Map();
   for (const q of target.queries) {
     const url = `/v3/search?type=models&downloadable=true&count=24&sort_by=-likeCount&q=${encodeURIComponent(q)}`;
@@ -116,7 +164,7 @@ async function candidates(key, target) {
     for (const m of data.results ?? []) {
       if (!m.isDownloadable || seen.has(m.uid)) continue;
       if (!target.name.test(m.name) || target.reject.test(m.name)) continue;
-      if (!licenseOk(m)) continue;
+      if (!licenseOk(m, licenses)) continue;
       seen.set(m.uid, m);
     }
   }
@@ -124,6 +172,7 @@ async function candidates(key, target) {
 }
 
 async function chooseModel(key, target) {
+  const licenses = targetLicenses(target);
   // 1. Pinned UIDs (--uid first, then the ones in TARGETS) in order. A pin skips the title filter (the owner picked it
   //    by hand) but must still be downloadable and use an allowed license.
   const pins = [pinned[key], ...(target.uids ?? [])].filter(Boolean);
@@ -135,8 +184,8 @@ async function chooseModel(key, target) {
         console.warn(`[${key}] pinned ${uid} ("${m.name}") is not downloadable; trying the next option.`);
         continue;
       }
-      if (!licenseOk(m)) {
-        console.warn(`[${key}] pinned ${uid} ("${m.name}") has license "${m.license?.slug}", not in --licenses ${[...allowed].join(',')}; trying the next option.`);
+      if (!licenseOk(m, licenses)) {
+        console.warn(`[${key}] pinned ${uid} ("${m.name}") has license "${m.license?.slug}", not in allowed licenses ${[...licenses].join(',')}; trying the next option.`);
         continue;
       }
       return m;
@@ -145,10 +194,10 @@ async function chooseModel(key, target) {
     }
   }
   // 2. Search fallback.
-  const list = await candidates(key, target);
-  console.log(`[${key}] search fallback: ${list.length} candidates (licenses: ${[...allowed].join('/')}):`);
+  const list = await candidates(key, target, licenses);
+  console.log(`[${key}] search fallback: ${list.length} candidates (licenses: ${[...licenses].join('/')}):`);
   list.slice(0, 8).forEach((m, i) => console.log(`   ${i + 1}. ${describe(m)}`));
-  if (!list.length) throw new Error(`no usable ${target.label}: pinned UIDs failed and search found nothing with licenses ${[...allowed].join(',')}; try --uid ${key}=<uid>`);
+  if (!list.length) throw new Error(`no usable ${target.label}: pinned UIDs failed and search found nothing with licenses ${[...licenses].join(',')}; try --uid ${key}=<uid>`);
   return list[Math.max(0, Number(picks[key] ?? 1) - 1)] ?? list[0];
 }
 
@@ -215,6 +264,7 @@ if (!keys.length) {
 mkdirSync(OUT, { recursive: true });
 const manifest = {};
 let failed = 0;
+const skipped = [];
 for (const key of keys) {
   const target = TARGETS[key];
   try {
@@ -237,9 +287,17 @@ for (const key of keys) {
       wanted: target.label,
     };
   } catch (e) {
-    failed++;
-    console.error(`[${key}] FAILED: ${e.message}`);
+    if (target.optional) {
+      skipped.push(key);
+      console.warn(`[${key}] WARNING: optional Wave 2 model skipped: ${e.message}`);
+    } else {
+      failed++;
+      console.error(`[${key}] FAILED: ${e.message}`);
+    }
   }
+}
+if (skipped.length) {
+  console.warn(`[fetch] skipped optional models: ${skipped.join(', ')}. The downloaded models still optimize and commit.`);
 }
 
 if (!listOnly && Object.keys(manifest).length) {
@@ -274,5 +332,8 @@ if (!listOnly && Object.keys(manifest).length) {
   }
   writeFileSync(join(OUT, 'CREDITS.md'), lines.join('\n'));
   console.log('Wrote raw_models/manifest.json and raw_models/CREDITS.md');
+} else if (!listOnly) {
+  // Optional-only run where nothing downloaded: still leave a usable credits file when one exists.
+  console.warn('[fetch] no models downloaded in this run; raw_models/CREDITS.md was not changed.');
 }
 process.exit(failed ? 1 : 0);

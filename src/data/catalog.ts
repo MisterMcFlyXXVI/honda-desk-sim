@@ -18,6 +18,10 @@ export interface Vehicle {
   status: 'active' | 'carryover' | 'paused_after_2026' | 'discontinued_after_2026';
   body_style: string;
   msrp_estimate: number;
+  /** Wave 2 pricing provenance: "confirmed" = provided/checked figure, "estimated" = training estimate. */
+  pricing_status?: 'estimated' | 'confirmed';
+  /** Destination charge in whole dollars when known. */
+  destination_charge?: number;
   powertrain: {
     engine: string;
     horsepower: number;

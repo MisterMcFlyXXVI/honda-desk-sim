@@ -1,3 +1,4 @@
+import type { LotReality } from './lot-reality';
 import type { Rng } from './rng';
 
 export type Need = 'towing' | 'efficiency' | 'family' | 'leather' | 'awd' | 'hybrid' | 'lowmiles' | 'recent' | 'sedan';
@@ -40,6 +41,8 @@ export interface Customer {
   /** Target + 3 distractors, shuffled. Exactly one fits budget + needs. */
   candidates: Candidate[];
   line: string;
+  /** Present on occasional "Lot Reality" customers asking for a paused/discontinued 2027 model. */
+  lotReality?: LotReality;
 }
 
 export interface Question {

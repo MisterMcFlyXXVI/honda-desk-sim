@@ -1,6 +1,7 @@
 import { CATALOG, findVehicle, type Vehicle } from '../data/catalog';
 import { USED_FACTS } from '../data/used-facts';
 import { comb, SHOWABLE } from './customers';
+import type { LotReality } from './lot-reality';
 import { shuffle, type Rng } from './rng';
 import type { Candidate, Question } from './types';
 
@@ -76,10 +77,16 @@ export function usedQuestions(r: Rng, c: Candidate): Question[] {
   return USED_FACTS.filter((f) => f.model === c.model && f.year === c.year).map((f, i) => make(r, `used:${f.model}:${f.year}:${i}`, 'used_fact', f.prompt, f.correct, f.wrong.slice(), f.explain));
 }
 
-/** Questions for a customer's unit. `want` of them, optionally led by due review questions. */
-export function walkaroundQuestions(r: Rng, unit: Candidate, want: number, reviews: Question[]): Question[] {
+/** "Lot Reality" question: identify the paused/discontinued 2027 model and pivot cleanly. */
+export function lotRealityQuestion(r: Rng, lr: LotReality): Question {
+  return make(r, `lot-reality:${lr.requestedModel}`, 'lot_reality', lr.prompt, lr.correct, lr.wrong.slice(), lr.explain);
+}
+
+/** Questions for a customer's unit. `want` of them, optionally led by due review questions (and a Lot Reality question). */
+export function walkaroundQuestions(r: Rng, unit: Candidate, want: number, reviews: Question[], lotReality?: LotReality): Question[] {
   const pool = unit.kind === 'new' ? newVehicleQuestions(r, findVehicle(unit.id) as Vehicle) : usedQuestions(r, unit);
-  const fresh = shuffle(r, pool).filter((q) => !reviews.some((x) => x.id === q.id));
-  const lead = reviews.slice(0, 2).map((q) => ({ ...q, review: true }));
+  const lot = lotReality ? [lotRealityQuestion(r, lotReality)] : [];
+  const lead = [...lot, ...reviews.slice(0, 2).map((q) => ({ ...q, review: true }))];
+  const fresh = shuffle(r, pool).filter((q) => !lead.some((x) => x.id === q.id));
   return [...lead, ...fresh.slice(0, Math.max(want, 1))].slice(0, Math.max(want, lead.length));
 }

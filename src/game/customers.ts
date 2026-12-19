@@ -1,11 +1,12 @@
 import { CATALOG, findVehicle, type Vehicle } from '../data/catalog';
 import { USED_FACTS } from '../data/used-facts';
 import { CURRENT_MY, monthlyMaxFor } from './finance';
+import { pickLotReality, type LotReality } from './lot-reality';
 import { fakeVin, int, mulberry32, pick, sample, shuffle, type Rng } from './rng';
 import type { Candidate, CreditTier, Customer, Need, UsedModel } from './types';
 
-/** Vehicles the showroom can draw (same rule as src/three/catalogModel.carFileFor, kept free of Three.js). */
-export const isShowable = (v: Vehicle): boolean => v.model === 'CR-V' || v.model === 'Passport' || (v.model === 'Civic' && v.body_style === 'sedan');
+/** Every catalog vehicle is showable: Wave 2 models use mapped GLB fallbacks in src/three/catalogModel.ts. */
+export const isShowable = (v: Vehicle): boolean => Boolean(v.id);
 export const SHOWABLE: readonly Vehicle[] = CATALOG.filter(isShowable);
 
 export const NEED_TEXT: Record<Need, string> = {
@@ -130,6 +131,41 @@ function describe(name: string, needs: Need[], budget: number, kind: 'new' | 'us
   return `"Hi, I'm ${first}. I'm looking for a ${kind === 'new' ? 'new 2026 or 2027' : '2015-2025 used'} Honda. I ${wants}. I can go up to ${usd(budget)}, and my credit score is around ${score}."`;
 }
 
+/** Share of new customers who open with a 2027 model that Honda paused or discontinued after 2026. */
+export const LOT_REALITY_RATE = 0.14;
+
+function buildLotRealityCustomer(r: Rng, index: number, lotReality: LotReality): Customer {
+  const pool: Candidate[] = SHOWABLE.map((v) => newCandidate(r, v));
+  const pivots = lotReality.pivotIds.map((id) => pool.find((c) => c.id === id)).filter((c): c is Candidate => Boolean(c));
+  const target = pick(r, pivots);
+  const wantedNeeds = shuffle(r, NEW_NEEDS.filter((n) => satisfies(n, target)));
+  const needs = wantedNeeds.slice(0, int(r, 1, 2));
+  const budget = roundUp(target.price, 500) + pick(r, [0, 500, 1000, 1500]);
+  const cust = { budget, needs };
+  const misses = pool.filter((c) => c.id !== target.id && !fits(c, cust));
+  const near = misses.filter((c) => Math.abs(c.price - target.price) <= 12000);
+  const distractors = sample(r, near.length >= 3 ? near : misses, 3);
+  const { tier, score } = rollCredit(r);
+  const cashDown = Math.round((target.price * (0.05 + r() * 0.1)) / 100) * 100;
+  const name = pick(r, NAMES);
+  const wants = needs.map((n) => NEED_TEXT[n]).join(' and ');
+  return {
+    id: `c${index}-lot-${lotReality.requestedModel.toLowerCase().replace(/\W+/g, '-')}-${target.id}`,
+    name,
+    type: 'new',
+    needs,
+    budget,
+    credit: tier,
+    creditScore: score,
+    cashDown,
+    monthlyMax: monthlyMaxFor(target.price, cashDown, tier, false),
+    target,
+    candidates: shuffle(r, [target, ...distractors]),
+    line: `"Hi, I'm ${name.split(' ')[0]}. I'm looking for a new 2027 ${lotReality.requestedModel}. I ${wants}. I can go up to ${usd(budget)}, and my credit score is around ${score}."`,
+    lotReality,
+  };
+}
+
 export interface BuildOpts {
   forceVehicleId?: string;
   forceType?: 'new' | 'used';
@@ -137,6 +173,9 @@ export interface BuildOpts {
 
 export function buildCustomer(r: Rng, index: number, opts: BuildOpts = {}): Customer {
   const forced = opts.forceVehicleId ? findVehicle(opts.forceVehicleId) : undefined;
+  if (!forced && !opts.forceType && r() < LOT_REALITY_RATE) {
+    return buildLotRealityCustomer(r, index, pickLotReality(r));
+  }
   const type: 'new' | 'used' = forced ? 'new' : (opts.forceType ?? (r() < 0.65 ? 'new' : 'used'));
   const pool: Candidate[] = type === 'new' ? SHOWABLE.map((v) => newCandidate(r, v)) : usedPool(r);
   const target = forced ? (pool.find((c) => c.id === forced.id) as Candidate) : pick(r, pool);

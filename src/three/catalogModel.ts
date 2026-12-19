@@ -9,11 +9,24 @@ export type WheelPackId =
   | 'wheel_18_black'
   | 'wheel_19_machined';
 
-/** GLB for this vehicle's silhouette, or null when no model exists (e.g. Civic Hatchback). 2026 reuses the 2027 shape. */
-export function carFileFor(v: Vehicle): string | null {
-  if (v.model === 'CR-V') return 'crv_2027.glb';
-  if (v.model === 'Civic' && v.body_style === 'sedan') return 'civic_sedan_2027.glb';
-  if (v.model === 'Passport') return 'passport_2027.glb';
+/** Keys listed in public/models/imported.json (real Sketchfab models that exist as GLB files). */
+export type ImportedModels = Record<string, unknown>;
+
+/**
+ * GLB for this vehicle's silhouette. Wave 2 Sketchfab models (HR-V, Accord, Pilot, Odyssey) are used
+ * when imported.json lists them; otherwise the closest existing mesh is the fallback. 2026 reuses the
+ * 2027 shape. Returns null only for unknown body styles.
+ */
+export function carFileFor(v: Vehicle, imported: ImportedModels = {}): string | null {
+  const has = (file: string) => Object.prototype.hasOwnProperty.call(imported, file);
+  const body = v.body_style;
+  if (body === 'subcompact-suv' && has('hrv_2027.glb')) return 'hrv_2027.glb';
+  if (v.model === 'Accord' && has('accord_2027.glb')) return 'accord_2027.glb';
+  if (body === '3row-suv' && has('pilot_2027.glb')) return 'pilot_2027.glb';
+  if (body === 'minivan' && has('odyssey_2027.glb')) return 'odyssey_2027.glb';
+  if (body === 'sedan' || body === 'hatchback' || body === 'coupe') return 'civic_sedan_2027.glb';
+  if (body === 'truck' || body === '3row-suv' || v.model === 'Passport' || v.model === 'Pilot') return 'passport_2027.glb';
+  if (body === 'subcompact-suv' || body === 'compact-suv' || body === 'midsize-suv' || body === 'minivan' || body === 'ev-suv') return 'crv_2027.glb';
   return null;
 }
 

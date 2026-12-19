@@ -1,8 +1,11 @@
 name: Fetch and optimize Sketchfab models
 
-# Manual run only. Downloads the CR-V / Passport / Civic Sedan models from Sketchfab, decimates and normalizes
-# them in headless Blender, and commits the results to the branch you ran the workflow on:
-#   public/models/{crv,passport,civic_sedan}_2027.glb, public/models/imported.json, public/models/CREDITS.md
+# Manual run only. Downloads the core (CR-V / Passport / Civic Sedan) and Wave 2 (HR-V / Accord / Pilot / Odyssey)
+# models from Sketchfab, decimates and normalizes them in headless Blender, and pushes the results to
+# claude/inspiring-fermi-9jeri1:
+#   public/models/{crv,passport,civic_sedan,hrv,accord,pilot,odyssey}_2027.glb, public/models/imported.json,
+#   public/models/CREDITS.md
+# A Wave 2 model that Sketchfab does not have is skipped with a warning; the other models still commit.
 # Needs a repository secret named SKETCHFAB_API_TOKEN (Settings -> Secrets and variables -> Actions).
 on:
   workflow_dispatch:
@@ -29,6 +32,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: claude/inspiring-fermi-9jeri1
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -80,11 +86,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/models/crv_2027.glb public/models/passport_2027.glb public/models/civic_sedan_2027.glb \
-                  public/models/imported.json public/models/CREDITS.md
+          git add public/models/imported.json public/models/CREDITS.md
+          for f in public/models/crv_2027.glb public/models/passport_2027.glb public/models/civic_sedan_2027.glb \
+                   public/models/hrv_2027.glb public/models/accord_2027.glb public/models/pilot_2027.glb \
+                   public/models/odyssey_2027.glb; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
             git commit -m "Import and optimize Sketchfab car models (CI)"
-            git push
+            git push origin HEAD:claude/inspiring-fermi-9jeri1
           fi

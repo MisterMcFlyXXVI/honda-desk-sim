@@ -17,6 +17,8 @@ import { MAT_GLASS, MOUNTS, PART, applyPaint, getMount, setPart } from './naming
 THREE.ColorManagement.enabled = true;
 
 const MODEL_BASE = `${import.meta.env.BASE_URL}models/`;
+/** Last-resort GLB if a mapped model is missing: keeps the turntable populated without console errors. */
+const FALLBACK_CAR = 'crv_2027.glb';
 /** Reference tire radius the wheel packs are modelled at (see bake_honda_fleet.py R_REF). */
 const WHEEL_PACK_RADIUS = 0.36;
 const TWEEN_SECONDS = 0.85;
@@ -52,6 +54,9 @@ export class ShowroomScene {
   private last = performance.now();
   private disposed = false;
 
+  /** Files listed in public/models/imported.json; empty when the manifest is missing (fallback mapping). */
+  private imported: Record<string, unknown> = {};
+  private readonly importedReady: Promise<void>;
   private car: THREE.Object3D | null = null;
   private wheels: THREE.Object3D[] = [];
   private bounds: CarBounds | null = null;
@@ -124,6 +129,7 @@ export class ShowroomScene {
     this.ro.observe(host);
     this.resize();
 
+    this.importedReady = this.loadImported();
     void this.buildStage();
     renderer.setAnimationLoop(() => this.frame());
   }
@@ -133,16 +139,36 @@ export class ShowroomScene {
   async setVehicle(sel: VehicleSelection): Promise<void> {
     const prev = this.selection;
     this.selection = sel;
-    const file = carFileFor(sel.vehicle);
     const token = ++this.loadToken;
+    await this.importedReady;
+    if (this.disposed || token !== this.loadToken) return;
+    const file = carFileFor(sel.vehicle, this.imported);
     if (!file) {
       this.clearCar();
       return;
     }
     const wheelPack = wheelPackFor(sel.vehicle).id;
-    const carSrc = await this.asset(file);
+    let carSrc: THREE.Object3D;
+    try {
+      carSrc = await this.asset(file);
+    } catch {
+      // Missing GLB: try the shared fallback mesh, otherwise show the stage alone.
+      try {
+        carSrc = await this.asset(FALLBACK_CAR);
+      } catch {
+        if (!this.disposed && token === this.loadToken) this.clearCar();
+        return;
+      }
+    }
     // Imported (Sketchfab) cars have their own baked wheels and no mount nodes: only procedural cars swap packs.
-    const wheelSrc = getMount(carSrc, 'FL') ? await this.asset(`${wheelPack}.glb`) : null;
+    let wheelSrc: THREE.Object3D | null = null;
+    if (getMount(carSrc, 'FL')) {
+      try {
+        wheelSrc = await this.asset(`${wheelPack}.glb`);
+      } catch {
+        wheelSrc = null; // keep the car's own wheels rather than failing the whole load
+      }
+    }
     if (this.disposed || token !== this.loadToken) return; // a newer selection superseded this one
 
     const swapped = this.car !== carSrc;
@@ -188,12 +214,24 @@ export class ShowroomScene {
   }
 
   // ---- internals ------------------------------------------------------------------------------
+  /** Read the imported-model list so Wave 2 GLBs are chosen only when they exist. */
+  private async loadImported(): Promise<void> {
+    try {
+      const res = await fetch(`${MODEL_BASE}imported.json`, { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data: unknown = await res.json();
+      if (data && typeof data === 'object' && !Array.isArray(data)) this.imported = data as Record<string, unknown>;
+    } catch {
+      // Missing manifest: keep the fallback mapping.
+    }
+  }
+
   private asset(file: string): Promise<THREE.Object3D> {
     let p = this.cache.get(file);
     if (!p) {
       p = this.loader.loadAsync(MODEL_BASE + file).then((g) => g.scene);
-      p.catch((err: unknown) => {
-        console.error(`Failed to load ${file}`, err);
+      // Callers handle the rejection (with a clean fallback); never log console errors for a missing asset.
+      p.catch(() => {
         this.cache.delete(file);
       });
       this.cache.set(file, p);

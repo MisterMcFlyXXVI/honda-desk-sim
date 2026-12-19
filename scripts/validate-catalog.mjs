@@ -20,7 +20,15 @@ const BODY = ['sedan','hatchback','coupe','subcompact-suv','compact-suv','midsiz
 const ids = new Set()
 for (const v of d) {
   const id = v.id ?? '(no id)'
-  keysEq(id, 'vehicle', v, ['id','year','model','trim','status','body_style','msrp_estimate','powertrain','visuals','features'])
+  // Required keys plus optional Wave 2 pricing metadata (backwards compatible with existing entries).
+  const reqVehicle = ['id','year','model','trim','status','body_style','msrp_estimate','powertrain','visuals','features']
+  const optVehicle = ['pricing_status','destination_charge']
+  const vehicleKeys = Object.keys(v)
+  const missing = reqVehicle.filter((k) => !vehicleKeys.includes(k))
+  const extra = vehicleKeys.filter((k) => !reqVehicle.includes(k) && !optVehicle.includes(k))
+  if (missing.length || extra.length) bad(id, `vehicle keys [${vehicleKeys}] == required [${reqVehicle}] + optional [${optVehicle}]`)
+  if (v.pricing_status !== undefined && !['estimated', 'confirmed'].includes(v.pricing_status)) bad(id, 'pricing_status must be estimated or confirmed')
+  if (v.destination_charge !== undefined && (!isInt(v.destination_charge) || v.destination_charge < 0)) bad(id, 'destination_charge must be a non-negative integer')
   if (ids.has(id)) bad(id, 'duplicate id'); ids.add(id)
   if (![2026, 2027].includes(v.year)) bad(id, 'year')
   if (!id.startsWith(`${v.year}-`)) bad(id, 'id must start with year')

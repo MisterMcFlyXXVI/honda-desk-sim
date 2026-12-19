@@ -3,8 +3,11 @@ Optimize a downloaded (Sketchfab) car model for the 390x844 WebGL showroom.
 
     python scripts/bpy/optimize_imported_car.py --in raw_models/crv.glb --out public/models/crv_2027.glb --kind crv
     blender -b --python scripts/bpy/optimize_imported_car.py -- --in ... --out ... --kind passport
+    python scripts/bpy/optimize_imported_car.py --all --raw-dir raw_models --out-dir public/models
 
---kind        crv | passport | civic_sedan   (sets real-world length/width, see REAL below)
+--kind        crv | passport | civic_sedan | hrv | accord | pilot | odyssey   (sets real-world dimensions, see REAL)
+--all         optimize every raw_models/<key>.glb that exists; core models must exist, optional Wave 2 models
+              (hrv, accord, pilot, odyssey) are skipped with a message when their raw file was not downloaded
 --target-tris triangle budget (default 22000; the spec is 18k-25k). Sources already under budget are not touched.
 --up          auto (default) | +y | -y | +x | -x | +z | -z   which source axis points at the roof (glTF axes).
               Auto finds length = longest axis, width = mirror-symmetric axis, up = denser (wheel) side down.
@@ -40,7 +43,15 @@ REAL = {
     'crv': dict(L=4.703, W=1.866, H=1.690),
     'passport': dict(L=4.840, W=1.996, H=1.820),
     'civic_sedan': dict(L=4.678, W=1.802, H=1.415),
+    # Wave 2 (2023-2027 US models)
+    'hrv': dict(L=4.567, W=1.839, H=1.610),
+    'accord': dict(L=4.971, W=1.862, H=1.450),
+    'pilot': dict(L=5.077, W=1.994, H=1.803),
+    'odyssey': dict(L=5.189, W=1.994, H=1.768),
 }
+CORE_KINDS = ('crv', 'passport', 'civic_sedan')
+OPTIONAL_KINDS = ('hrv', 'accord', 'pilot', 'odyssey')
+ALL_KINDS = CORE_KINDS + OPTIONAL_KINDS
 # glTF forward axis (x, z) -> direction in Blender XY after the importer's Y-up -> Z-up conversion (y = -z).
 FORWARD_MAP = {'+x': (1, 0), '-x': (-1, 0), '+z': (0, -1), '-z': (0, 1)}
 
@@ -58,7 +69,8 @@ NAME_WHEEL = re.compile(r'wheel|tire|tyre|rim', re.I)
 # ----------------------------------------------------------------------------------------------
 def parse_args():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-    a = dict(inp=None, out=None, kind=None, target=22000, forward='auto', up=None, textures=True)
+    a = dict(inp=None, out=None, kind=None, target=22000, forward='auto', up=None, textures=True,
+             all=False, raw_dir='raw_models', out_dir='public/models')
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -74,12 +86,21 @@ def parse_args():
             a['forward'] = argv[i + 1]; i += 2
         elif k == '--up':
             a['up'] = argv[i + 1]; i += 2
+        elif k == '--all':
+            a['all'] = True; i += 1
+        elif k == '--raw-dir':
+            a['raw_dir'] = argv[i + 1]; i += 2
+        elif k == '--out-dir':
+            a['out_dir'] = argv[i + 1]; i += 2
         elif k == '--keep-textures':
             a['textures'] = False; i += 1
         else:
             i += 1
+    if a['all']:
+        return a
     if not (a['inp'] and a['out'] and a['kind'] in REAL):
-        sys.exit('usage: --in <glb|gltf> --out <glb> --kind crv|passport|civic_sedan [--target-tris N] [--forward auto|+x|-x|+z|-z]')
+        sys.exit('usage: --in <glb|gltf> --out <glb> --kind crv|passport|civic_sedan|hrv|accord|pilot|odyssey '
+                 '[--target-tris N] [--forward auto|+x|-x|+z|-z]  |  --all [--raw-dir DIR] [--out-dir DIR]')
     if a['up'] is not None and a['up'] not in ('+x', '-x', '+y', '-y', '+z', '-z'):
         sys.exit('--up must be one of +x -x +y -y +z -z (glTF axes)')
     if a['forward'] not in ('auto', *FORWARD_MAP):
@@ -632,29 +653,65 @@ def record_import(out_path, kind, raw_in, tris):
         fh.write('\n')
 
 
-def main():
-    a = parse_args()
-    inp = a['inp']
+def optimize_one(inp, out, kind, a):
+    inp = os.path.abspath(inp)
     if os.path.isdir(inp):  # extracted glTF folder
         cands = [os.path.join(inp, n) for n in os.listdir(inp) if n.lower().endswith(('.gltf', '.glb'))]
+        if not cands:
+            sys.exit(f'{inp}: no .gltf/.glb file found')
         inp = sorted(cands)[0]
-    objs = import_and_flatten(os.path.abspath(inp))
+    objs = import_and_flatten(inp)
     objs = drop_junk(objs)
     src_tris = total_tris()
     orient(objs, a['forward'], a['up'])
-    scale_center_ground(objs, a['kind'])
+    scale_center_ground(objs, kind)
     paint, _ = fix_materials(objs, a['textures'])
     restore_role_colors()
     decimate(objs, a['target'])
     objs = meshes()
     finish_shading(objs)
     double_side_opaque()
-    root = finalize_scene(objs, paint, a['kind'])
-    out = os.path.abspath(a['out'])
+    root = finalize_scene(objs, paint, kind)
+    out = os.path.abspath(out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     export_glb(out, root)
-    tris = verify(out, a['kind'], a['target'], src_tris)
-    record_import(out, a['kind'], a['inp'], tris)
+    tris = verify(out, kind, a['target'], src_tris)
+    record_import(out, kind, inp, tris)
+    return tris
+
+
+def find_raw(raw_dir, key):
+    p = os.path.join(raw_dir, f'{key}.glb')
+    if os.path.isfile(p):
+        return p
+    d = os.path.join(raw_dir, key)
+    if os.path.isdir(d):
+        cands = [os.path.join(d, n) for n in os.listdir(d) if n.lower().endswith(('.gltf', '.glb'))]
+        if cands:
+            return sorted(cands)[0]
+    return None
+
+
+def main():
+    a = parse_args()
+    if a['all']:
+        missing_core = []
+        for kind in ALL_KINDS:
+            raw = find_raw(a['raw_dir'], kind)
+            if raw is None:
+                if kind in OPTIONAL_KINDS:
+                    log(f'skipping optional {kind}: no raw file in {a["raw_dir"]} (not downloaded); other models continue')
+                else:
+                    missing_core.append(kind)
+                    log(f'ERROR: core model {kind} is missing from {a["raw_dir"]}')
+                continue
+            about = f' (optional)' if kind in OPTIONAL_KINDS else ''
+            log(f'optimizing {kind}{about} from {raw}')
+            optimize_one(raw, os.path.join(a['out_dir'], f'{kind}_2027.glb'), kind, a)
+        if missing_core:
+            sys.exit(f'missing core raw models: {missing_core}')
+        return
+    optimize_one(a['inp'], a['out'], a['kind'], a)
 
 
 main()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findVehicle, type Vehicle } from '../data/catalog';
+import { CATALOG, findVehicle, type Vehicle } from '../data/catalog';
 import { USED_FACTS } from '../data/used-facts';
 import breakpoints from '../data/used-breakpoints.json';
 import { fits, generateShift, SHOWABLE, USED_YEARS } from './customers';
@@ -9,6 +9,7 @@ import { newVehicleQuestions } from './questions';
 import { classifyQuote, makeQuote, totalOut } from './quotes';
 import { mulberry32 } from './rng';
 import { createInitial, reducer, type DealAction, type DealState } from './useDeal';
+import { carFileFor, togglesFor, wheelPackFor } from '../three/catalogModel';
 
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
 
@@ -94,6 +95,109 @@ describe('used facts', () => {
   });
   it('exist (3+) for every used inventory year', () => {
     for (const [model, years] of Object.entries(USED_YEARS)) for (const y of years) expect(USED_FACTS.filter((f) => f.model === model && f.year === y).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('Wave 2 catalog', () => {
+  it('flags pricing status on every trim and covers the full lineup', () => {
+    for (const v of CATALOG) expect(['estimated', 'confirmed'], v.id).toContain(v.pricing_status);
+    for (const model of ['HR-V', 'Accord', 'Pilot', 'Odyssey', 'CR-V']) expect(CATALOG.some((v) => v.model === model && v.year === 2026)).toBe(true);
+    for (const model of ['HR-V', 'Accord', 'Pilot', 'Odyssey', 'Prelude', 'CR-V']) expect(CATALOG.some((v) => v.model === model && v.year === 2027)).toBe(true);
+    expect(CATALOG.filter((v) => v.model === 'Pilot' && v.year === 2027)).toHaveLength(9);
+    expect(CATALOG.filter((v) => v.model === 'Odyssey' && v.year === 2027)).toHaveLength(4);
+    expect(CATALOG.filter((v) => v.model === 'HR-V' && v.year === 2027)).toHaveLength(6);
+    expect(CATALOG.filter((v) => v.model === 'Accord' && v.year === 2027)).toHaveLength(8);
+    expect(CATALOG.some((v) => v.id === '2027-civic-type-r')).toBe(true);
+    expect(CATALOG.some((v) => v.id === '2027-passport-rtl-blackout')).toBe(false);
+    expect(CATALOG.some((v) => v.id === '2026-passport-rtl-blackout')).toBe(true);
+    expect(findVehicle('2027-prelude-hybrid')?.msrp_estimate).toBe(42400);
+    expect(findVehicle('2027-prelude-hybrid')?.powertrain.mpg_city_hwy_comb.slice(0, 2)).toEqual([46, 41]);
+    expect(findVehicle('2027-civic-type-r')?.msrp_estimate).toBe(48695);
+    expect(findVehicle('2027-hr-v-lx-fwd')?.destination_charge).toBe(1450);
+    expect(findVehicle('2027-hr-v-lx-awd')?.msrp_estimate).toBe(28100);
+    expect(findVehicle('2027-accord-lx-hybrid')?.destination_charge).toBe(1295);
+  });
+  it('marks 2026 Civic Si, Prologue and Ridgeline as paused/discontinued after 2026', () => {
+    expect(findVehicle('2026-civic-si')?.status).toBe('paused_after_2026');
+    expect(findVehicle('2026-prologue-ex')?.status).toBe('discontinued_after_2026');
+    expect(findVehicle('2026-ridgeline-sport')?.status).toBe('discontinued_after_2026');
+    expect(CATALOG.some((v) => v.year === 2027 && (v.model === 'Prologue' || v.model === 'Ridgeline' || v.trim === 'Si'))).toBe(false);
+  });
+});
+
+describe('used breakpoint coverage', () => {
+  type Bp = { year: number; topic: string; detail: string; verification: string };
+  it('adds 2015-2025 generation and honda_info_center breakpoints for HR-V, Accord, Pilot and Odyssey', () => {
+    for (const model of ['HR-V', 'Accord', 'Pilot', 'Odyssey']) {
+      const m = breakpoints.models.find((x) => x.model === model);
+      expect(m, model).toBeDefined();
+      expect(m?.generations.length ?? 0).toBeGreaterThan(0);
+      const bps = (m?.breakpoints ?? []) as Bp[];
+      expect(bps.some((b) => b.topic.includes('generation')), `${model} generation`).toBe(true);
+      expect(bps.some((b) => b.verification === 'honda_info_center' && /hp|V6|CVT|automatic|hybrid/i.test(b.detail)), `${model} powertrain`).toBe(true);
+      expect(bps.some((b) => b.verification === 'honda_info_center' && /Honda Sensing/i.test(b.detail)), `${model} sensing`).toBe(true);
+      expect(bps.some((b) => /wireless (Apple )?CarPlay/i.test(b.detail)), `${model} wireless CarPlay`).toBe(true);
+      expect(bps.some((b) => b.year >= 2015 && b.year <= 2025 && b.verification === 'honda_info_center')).toBe(true);
+    }
+  });
+});
+
+describe('Lot Reality', () => {
+  const hits = SEEDS.flatMap((seed) => generateShift(seed).flatMap((c) => (c.lotReality ? [{ seed, c }] : [])));
+  it('spawns occasional customers for all three paused/discontinued 2027 models', () => {
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.length).toBeLessThan(SEEDS.length * 5 * 0.6);
+    expect(new Set(hits.map((h) => h.c.lotReality?.requestedModel))).toEqual(new Set(['Civic Si', 'Prologue', 'Ridgeline']));
+    for (const { c } of hits) {
+      const lr = c.lotReality!;
+      expect(lr.requestedYear).toBe(2027);
+      expect(c.line).toContain(`2027 ${lr.requestedModel}`);
+      expect([2026, 2027]).toContain(c.target.year);
+      expect(lr.pivotIds).toContain(c.target.id);
+      expect(c.candidates.filter((x) => fits(x, c)).map((x) => x.id)).toEqual([c.target.id]);
+      const expected = lr.requestedModel === 'Civic Si' ? 'paused_after_2026' : 'discontinued_after_2026';
+      expect(lr.status).toBe(expected);
+    }
+  });
+  it('requires identifying the paused/discontinued model and keeps CSI flat when answered right', () => {
+    const seed = hits.map((h) => h.seed).find((s) => generateShift(s)[0]?.lotReality);
+    expect(seed).toBeDefined();
+    const start = createInitial({ seed: seed!, stage: 'WALKAROUND' });
+    const q = start.cur!.questions[0]!;
+    expect(q.kind).toBe('lot_reality');
+    const right = reducer(start, { type: 'ANSWER', index: q.correct });
+    expect(right.csi).toBe(start.csi);
+    expect(right.streak).toBeGreaterThanOrEqual(start.streak);
+    expect(right.patience).toBe(start.patience);
+    const wrong = reducer(start, { type: 'ANSWER', index: (q.correct + 1) % 4 });
+    expect(wrong.csi).toBe(start.csi - 5);
+    expect(wrong.profile.review.map((r) => r.q.id)).toContain(q.id);
+  });
+});
+
+describe('3D catalog fallback mapping', () => {
+  it('maps every Wave 2 body style to an existing GLB mesh without returning null', () => {
+    const files = new Set(['crv_2027.glb', 'civic_sedan_2027.glb', 'passport_2027.glb']);
+    const wheels = new Set(['wheel_17_steel', 'wheel_18_silver', 'wheel_18_shark_gray_at', 'wheel_18_black', 'wheel_19_machined']);
+    for (const v of CATALOG) {
+      const f = carFileFor(v);
+      expect(f, v.id).not.toBeNull();
+      expect(files.has(f as string), v.id).toBe(true);
+      expect(wheels.has(wheelPackFor(v).id), v.id).toBe(true);
+      expect(typeof togglesFor(v).skid_garnish).toBe('boolean');
+    }
+  });
+  it('uses Wave 2 Sketchfab models when imported.json lists them, else the fallback mesh', () => {
+    const imported = { 'hrv_2027.glb': {}, 'accord_2027.glb': {}, 'pilot_2027.glb': {}, 'odyssey_2027.glb': {} };
+    const byId = new Map(CATALOG.map((v) => [v.id, v]));
+    expect(carFileFor(byId.get('2027-hr-v-lx-fwd')!, imported)).toBe('hrv_2027.glb');
+    expect(carFileFor(byId.get('2027-accord-lx')!, imported)).toBe('accord_2027.glb');
+    expect(carFileFor(byId.get('2027-pilot-sport')!, imported)).toBe('pilot_2027.glb');
+    expect(carFileFor(byId.get('2027-odyssey-ex-l')!, imported)).toBe('odyssey_2027.glb');
+    expect(carFileFor(byId.get('2027-hr-v-lx-fwd')!, {})).toBe('crv_2027.glb');
+    expect(carFileFor(byId.get('2027-accord-lx')!, {})).toBe('civic_sedan_2027.glb');
+    expect(carFileFor(byId.get('2027-pilot-sport')!, {})).toBe('passport_2027.glb');
+    expect(carFileFor(byId.get('2027-odyssey-ex-l')!, {})).toBe('crv_2027.glb');
   });
 });
 

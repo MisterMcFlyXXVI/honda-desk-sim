@@ -143,7 +143,7 @@ function buildDeal(s: DealState, customers: Customer[], index: number, seed: num
     customer,
     disabled: [],
     picked: null,
-    questions: walkaroundQuestions(r, t, 3, due),
+    questions: walkaroundQuestions(r, t, 3, due, customer.lotReality),
     qIndex: 0,
     answer: null,
     quote: makeQuote(r, t),
@@ -242,7 +242,9 @@ export function reducer(s: DealState, a: DealAction): DealState {
       const ok = a.index === q.correct;
       let next = upCur(s, { answer: a.index });
       if (!ok) next = { ...next, profile: queueMiss(next.profile, q) };
-      return outcome(next, { ok, csi: ok ? 2 : -5, drain: ok ? 0 : 12, text: ok ? `Correct. ${q.explain}` : `Not quite. ${q.explain} You will see this one again in 2 customers.` });
+      // A right Lot Reality answer keeps CSI flat (no loss); it still counts as a correct answer.
+      const csi = ok ? (q.kind === 'lot_reality' ? 0 : 2) : -5;
+      return outcome(next, { ok, csi, drain: ok ? 0 : 12, text: ok ? `Correct. ${q.explain}` : `Not quite. ${q.explain} You will see this one again in 2 customers.` });
     }
     case 'NEXT_QUESTION': {
       const cur = s.cur;
