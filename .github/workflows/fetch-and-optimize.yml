@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       licenses:
-        description: 'Allowed Sketchfab licenses (comma separated slugs). CC-BY needs the credits file this job commits.'
-        default: 'cc0,by,by-sa'
+        description: 'Allowed Sketchfab license slugs (comma separated). by/by-sa need the credits file this job commits.'
+        default: 'cc0,by,by-sa,by-nc,free-st'
         required: true
       passport_uid:
-        description: 'Optional: pin a specific Sketchfab model UID for the Passport (blank = built-in default, then search)'
+        description: 'Optional: override the pinned Passport UID (blank = built-in pins, then search)'
         required: false
 
 permissions:

@@ -37,6 +37,7 @@ if (!TOKEN) {
 const TARGETS = {
   crv: {
     label: '2026 Honda CR-V',
+    uids: ['806e25ce44ed441c93ef265dcfe135f9', '528b73270b7e4e339fee425de8a3845b'], // primary, then fallback
     queries: ['2026 Honda CR-V', 'Honda CR-V 2025', 'Honda CR-V 2024', 'Honda CR-V 2023'],
     name: /cr-?v/i,
     // 6th generation (MY2023+) shares the 2026/2027 body; older generations look different.
@@ -45,7 +46,7 @@ const TARGETS = {
   },
   passport: {
     label: '2026 Honda Passport',
-    uid: '3d394ab1b8ba48cfb8a17ac99183fa0c', // suggested by the project owner; verified by title before use
+    uids: ['3d394ab1b8ba48cfb8a17ac99183fa0c'], // pinned by the project owner; tried before searching
     queries: ['2026 Honda Passport', 'Honda Passport TrailSport', 'Honda Passport 2025', 'Honda Passport 2024'],
     name: /passport/i,
     prefer: [/2026/, /2025/, /2024/, /trailsport/i],
@@ -53,6 +54,7 @@ const TARGETS = {
   },
   civic_sedan: {
     label: '2022-2025 Honda Civic Sedan',
+    uids: ['35cbd73adbe8411b80bdeeaa4f3cd151', '57d19da05aaa45e9a417535998975646'], // primary, then fallback
     queries: ['2025 Honda Civic Sedan', '2024 Honda Civic Sedan', '2023 Honda Civic Sedan', '2022 Honda Civic Sedan'],
     name: /civic/i,
     prefer: [/2025/, /2024/, /2023/, /2022/, /sedan/i],
@@ -73,7 +75,7 @@ const values = (n) => {
 };
 const kv = (n) => Object.fromEntries(values(n).map((s) => s.split('=')));
 const only = values('only');
-const allowed = new Set((values('licenses')[0] ?? 'cc0,by,by-sa').split(','));
+const allowed = new Set((values('licenses')[0] ?? 'cc0,by,by-sa').split(',').map((x) => x.trim()).filter(Boolean));
 const pinned = kv('uid');
 const picks = kv('pick');
 const listOnly = flag('list');
@@ -122,25 +124,31 @@ async function candidates(key, target) {
 }
 
 async function chooseModel(key, target) {
-  const uid = pinned[key] ?? target.uid;
-  if (uid) {
+  // 1. Pinned UIDs (--uid first, then the ones in TARGETS) in order. A pin skips the title filter (the owner picked it
+  //    by hand) but must still be downloadable and use an allowed license.
+  const pins = [pinned[key], ...(target.uids ?? [])].filter(Boolean);
+  for (const uid of pins) {
     try {
       const m = await api(`/v3/models/${uid}`);
-      const okName = target.name.test(m.name);
-      if (m.isDownloadable && okName && (licenseOk(m) || pinned[key])) return m;
-      console.warn(
-        `[${key}] pinned uid ${uid} unusable (${m.name}: downloadable=${m.isDownloadable}, license=${m.license?.slug}, ` +
-          `title match=${okName}); ${pinned[key] ? 'using it anyway because --uid was explicit' : 'searching instead'}.`,
-      );
-      if (pinned[key] && m.isDownloadable) return m;
+      if (!target.name.test(m.name)) console.warn(`[${key}] note: pinned ${uid} is titled "${m.name}" (not matching ${target.name}); using it because it is pinned.`);
+      if (!m.isDownloadable) {
+        console.warn(`[${key}] pinned ${uid} ("${m.name}") is not downloadable; trying the next option.`);
+        continue;
+      }
+      if (!licenseOk(m)) {
+        console.warn(`[${key}] pinned ${uid} ("${m.name}") has license "${m.license?.slug}", not in --licenses ${[...allowed].join(',')}; trying the next option.`);
+        continue;
+      }
+      return m;
     } catch (e) {
-      console.warn(`[${key}] could not read pinned uid ${uid}: ${e.message}; searching instead.`);
+      console.warn(`[${key}] could not read pinned uid ${uid}: ${e.message}; trying the next option.`);
     }
   }
+  // 2. Search fallback.
   const list = await candidates(key, target);
-  console.log(`[${key}] ${list.length} candidates (licenses: ${[...allowed].join('/')}):`);
+  console.log(`[${key}] search fallback: ${list.length} candidates (licenses: ${[...allowed].join('/')}):`);
   list.slice(0, 8).forEach((m, i) => console.log(`   ${i + 1}. ${describe(m)}`));
-  if (!list.length) throw new Error(`no downloadable ${target.label} found with an allowed license; try --licenses cc0,by,by-sa,by-nc or --uid ${key}=<uid>`);
+  if (!list.length) throw new Error(`no usable ${target.label}: pinned UIDs failed and search found nothing with licenses ${[...allowed].join(',')}; try --uid ${key}=<uid>`);
   return list[Math.max(0, Number(picks[key] ?? 1) - 1)] ?? list[0];
 }
 
