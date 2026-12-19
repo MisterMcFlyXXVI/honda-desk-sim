@@ -6,6 +6,8 @@ Optimize a downloaded (Sketchfab) car model for the 390x844 WebGL showroom.
 
 --kind        crv | passport | civic_sedan   (sets real-world length/width, see REAL below)
 --target-tris triangle budget (default 22000; the spec is 18k-25k). Sources already under budget are not touched.
+--up          auto (default) | +y | -y | +x | -x | +z | -z   which source axis points at the roof (glTF axes).
+              Auto finds length = longest axis, width = mirror-symmetric axis, up = denser (wheel) side down.
 --forward     auto (default) | +x | -x | +z | -z   direction the car faces in the SOURCE file (glTF axes).
               Auto compares hood vs. tail height; it prints its confidence. Override if the log says LOW.
 --keep-textures  skip the 1024px texture clamp
@@ -56,7 +58,7 @@ NAME_WHEEL = re.compile(r'wheel|tire|tyre|rim', re.I)
 # ----------------------------------------------------------------------------------------------
 def parse_args():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-    a = dict(inp=None, out=None, kind=None, target=22000, forward='auto', textures=True)
+    a = dict(inp=None, out=None, kind=None, target=22000, forward='auto', up=None, textures=True)
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -70,12 +72,16 @@ def parse_args():
             a['target'] = int(argv[i + 1]); i += 2
         elif k == '--forward':
             a['forward'] = argv[i + 1]; i += 2
+        elif k == '--up':
+            a['up'] = argv[i + 1]; i += 2
         elif k == '--keep-textures':
             a['textures'] = False; i += 1
         else:
             i += 1
     if not (a['inp'] and a['out'] and a['kind'] in REAL):
         sys.exit('usage: --in <glb|gltf> --out <glb> --kind crv|passport|civic_sedan [--target-tris N] [--forward auto|+x|-x|+z|-z]')
+    if a['up'] is not None and a['up'] not in ('+x', '-x', '+y', '-y', '+z', '-z'):
+        sys.exit('--up must be one of +x -x +y -y +z -z (glTF axes)')
     if a['forward'] not in ('auto', *FORWARD_MAP):
         sys.exit('--forward must be auto, +x, -x, +z or -z')
     return a
@@ -171,37 +177,91 @@ def drop_junk(objs):
     return meshes()
 
 
-def orient(objs, forward):
+# glTF axis name -> unit vector in Blender coordinates right after import (glTF Y-up -> Blender Z-up, z -> -y)
+GLTF_AXIS = {'+x': (1, 0, 0), '-x': (-1, 0, 0), '+y': (0, 0, 1), '-y': (0, 0, -1), '+z': (0, -1, 0), '-z': (0, 1, 0)}
+
+
+def sample_verts(objs, cap=150000):
+    verts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+    step = max(1, len(verts) // cap)
+    return verts[::step]
+
+
+def mirror_overlap(verts, axis, lo, hi, cell):
+    """Fraction of occupied voxels that are also occupied after mirroring across the bbox center on `axis`."""
+    occ, mir = set(), set()
+    c = (lo[axis] + hi[axis]) / 2
+    for v in verts:
+        k = [int(v.x // cell), int(v.y // cell), int(v.z // cell)]
+        occ.add(tuple(k))
+        m = [v.x, v.y, v.z]
+        m[axis] = 2 * c - m[axis]
+        mir.add((int(m[0] // cell), int(m[1] // cell), int(m[2] // cell)))
+    return len(occ & mir) / max(len(occ), 1)
+
+
+def rotate_to_car_axes(objs, up_flag, fwd_flag):
+    """Rotate so up = +Z and the car's length lies on Y (nose toward -Y == glTF +Z). Handles sources that are
+    lying on their side or nose-up: the longest of the THREE axes is the length, the mirror-symmetric one the width."""
     lo, hi = world_bbox(objs)
     dim = hi - lo
-    length_axis = 0 if dim.x > dim.y else 1  # longest horizontal axis
-    log(f'source bbox (Blender Z-up) = {dim.x:.3f} x {dim.y:.3f} x {dim.z:.3f}, length axis = {"XY"[length_axis]}')
-    if forward == 'auto':
-        # Hood is lower than the tail on SUVs and sedans: compare the tallest point 10-28% in from each end.
-        verts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
-        ax = length_axis
-        a0, a1 = (lo.x, hi.x) if ax == 0 else (lo.y, hi.y)
-        span = a1 - a0
-
-        def slice_h(f0, f1):
-            hs = [v.z for v in verts if a0 + span * f0 <= (v.x if ax == 0 else v.y) <= a0 + span * f1]
-            return max(hs) if hs else 0.0
-
-        neg, pos = slice_h(0.10, 0.28), slice_h(0.72, 0.90)
-        sign = -1 if neg < pos else 1  # the LOWER end is the front
-        conf = abs(neg - pos) / max(dim.z, 1e-6)
-        log(f'auto forward: end heights -{"XY"[ax]}={neg:.3f}  +{"XY"[ax]}={pos:.3f} -> nose at {"+" if sign > 0 else "-"}{"XY"[ax]} '
-            f'({"ok" if conf >= 0.04 else "LOW CONFIDENCE: pass --forward +x|-x|+z|-z"}, diff={conf:.1%} of height)')
-        fvec = Vector((sign if ax == 0 else 0, sign if ax == 1 else 0, 0))
+    verts = sample_verts(objs)
+    cell = max(dim) / 48
+    if up_flag:
+        up = Vector(GLTF_AXIS[up_flag])
+        horiz = [i for i in range(3) if abs(up[i]) < 0.5]
+        length_ax = max(horiz, key=lambda i: dim[i])
+        log(f'forced up {up_flag}')
     else:
-        fx, fy = FORWARD_MAP[forward]
-        fvec = Vector((fx, fy, 0))
-        log(f'forced forward {forward}')
-    target = Vector((0, -1, 0))  # Blender -Y == glTF +Z
-    ang = math.atan2(fvec.x * target.y - fvec.y * target.x, fvec.x * target.x + fvec.y * target.y)
+        length_ax = max(range(3), key=lambda i: dim[i])
+        cands = [i for i in range(3) if i != length_ax]
+        sym = {i: mirror_overlap(verts, i, lo, hi, cell) for i in cands}
+        width_ax = max(cands, key=lambda i: sym[i])
+        up_ax = [i for i in cands if i != width_ax][0]
+        gap = abs(sym[cands[0]] - sym[cands[1]])
+        # Wheels, sills and the drivetrain make the lower part of a car far denser than the roof.
+        c = (lo[up_ax] + hi[up_ax]) / 2
+        low = sum(1 for v in verts if v[up_ax] < lo[up_ax] + dim[up_ax] * 0.25)
+        top = sum(1 for v in verts if v[up_ax] > hi[up_ax] - dim[up_ax] * 0.25)
+        sign = 1 if low >= top else -1
+        up = Vector((0, 0, 0))
+        up[up_ax] = sign
+        log(f'auto axes: length={"XYZ"[length_ax]} ({dim[length_ax]:.2f}), width={"XYZ"[width_ax]} (mirror overlap '
+            f'{sym[width_ax]:.2f} vs {sym[up_ax]:.2f}), up={"+" if sign > 0 else "-"}{"XYZ"[up_ax]} (verts in bottom/top quarter: {low}/{top}) '
+            f'{"ok" if gap >= 0.04 and max(low, top) > 1.3 * min(low, top, 1) else "LOW CONFIDENCE: pass --up +y|-y|+x|-x|+z|-z"}')
+    # Provisional forward = +length axis; the height test below flips it by 180 degrees if needed.
+    f0 = Vector((0, 0, 0))
+    f0[length_ax] = 1
+    if fwd_flag:
+        f0 = Vector(GLTF_AXIS[fwd_flag])
+    left = up.cross(f0)
+    R = Matrix(((left.x, left.y, left.z), (-f0.x, -f0.y, -f0.z), (up.x, up.y, up.z))).to_4x4()
     c = (lo + hi) / 2
-    m = Matrix.Translation(c) @ Matrix.Rotation(ang, 4, 'Z') @ Matrix.Translation(-c)
-    apply_matrix(objs, m)
+    apply_matrix(objs, Matrix.Translation(c) @ R @ Matrix.Translation(-c))
+
+
+def orient(objs, forward, up_flag=None):
+    rotate_to_car_axes(objs, up_flag, forward if forward != 'auto' else None)
+    if forward != 'auto':
+        return
+    lo, hi = world_bbox(objs)
+    dim = hi - lo
+    log(f'oriented bbox = {dim.x:.3f} x {dim.y:.3f} x {dim.z:.3f} (W x L x H before scaling)')
+    # Hood is lower than the tail on SUVs and sedans: compare the tallest point 10-28% in from each end of Y.
+    verts = sample_verts(objs)
+    span = dim.y
+
+    def slice_h(f0, f1):
+        hs = [v.z for v in verts if lo.y + span * f0 <= v.y <= lo.y + span * f1]
+        return max(hs) if hs else 0.0
+
+    neg, pos = slice_h(0.10, 0.28), slice_h(0.72, 0.90)  # nose should be at -Y (the low end)
+    conf = abs(neg - pos) / max(dim.z, 1e-6)
+    log(f'forward test: height near -Y end {neg:.3f}, near +Y end {pos:.3f} ({"ok" if conf >= 0.04 else "LOW CONFIDENCE: pass --forward +x|-x|+z|-z"}, diff={conf:.1%})')
+    if neg > pos:
+        c = (lo + hi) / 2
+        apply_matrix(objs, Matrix.Translation(c) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Translation(-c))
+        log('rotated 180 degrees about Z so the nose points to glTF +Z')
 
 
 def scale_center_ground(objs, kind):
@@ -262,24 +322,33 @@ def base_color_info(m):
     return bsdf, bsdf.inputs['Base Color']
 
 
+def mat_family(name):
+    """First alphabetic token of a material name: 'SlateGrayPearl_267389146' and 'SlateGrayPearl_sukima_2680' -> 'slategraypearl'."""
+    return re.split(r'[_\.\s\-]', clean_name(name))[0].lower()
+
+
 def pick_paint(objs):
+    """Exterior paint = the opaque material covering the most surface after penalizing trim-like names.
+    Artists often name it after the color ('SlateGrayPearl_...'), so a 'paint' substring is only a mild hint:
+    'BLACK_PAINTED_PARTS' is cladding, not the body."""
     area = material_areas(objs)
     best, best_score = None, -1e9
     for m, a in area.items():
-        name = m.name
         score = a
-        if NAME_PAINT.search(name):
-            score += 1e6
-        if NAME_NOT_PAINT.search(name):
-            score -= 1e5
+        if NAME_NOT_PAINT.search(m.name):
+            score *= 0.15
+        if re.search(r'pearl|metallic|candy|exterior|carpaint|car_paint|body(?!kit)', m.name, re.I):
+            score *= 3.0
+        elif re.search(r'paint', m.name, re.I):
+            score *= 1.3
         bsdf, bc = base_color_info(m)
         if bsdf is not None:
-            if bsdf.inputs['Alpha'].default_value < 0.99:
-                score -= 1e7  # glass
-            if bsdf.inputs['Transmission Weight'].default_value > 0.3:
-                score -= 1e7
+            if bsdf.inputs['Alpha'].default_value < 0.99 or bsdf.inputs['Transmission Weight'].default_value > 0.3:
+                score = -1.0  # glass
         if score > best_score:
             best, best_score = m, score
+    ranked = sorted(area.items(), key=lambda kv: -kv[1])[:6]
+    log('largest materials: ' + ', '.join(f'{m.name} ({a:.1f} m^2)' for m, a in ranked))
     return best, area
 
 
@@ -304,14 +373,18 @@ def fix_materials(objs, keep_textures):
             bsdf.inputs['Coat Roughness'].default_value = 0.06
         for sock in ('Normal',):
             pass
+    for other in bpy.data.materials:
+        if other is not paint and other.name == 'body_paint':
+            other.name = 'previous_body_paint'  # re-processing an already optimized file
     paint.name = 'body_paint'
     # Merge other paint-family materials (e.g. "paint.001", "Paint_Mirror") into the shared one.
     merged = 0
+    fam = mat_family(old)
     for o in objs:
         for slot in o.material_slots:
             m = slot.material
-            if m and m is not paint and re.search(r'paint', clean_name(m.name), re.I) and not NAME_NOT_PAINT.search(re.sub(r'paint', '', m.name, flags=re.I)):
-                slot.material = paint
+            if m and m is not paint and len(fam) >= 6 and mat_family(m.name) == fam:
+                slot.material = paint  # same color family, e.g. the panel-gap variant of the paint
                 merged += 1
     if merged:
         log(f'merged {merged} duplicate paint slots into body_paint')
@@ -332,6 +405,60 @@ def fix_materials(objs, keep_textures):
                 f = 1024 / max(img.size[0], img.size[1])
                 img.scale(max(1, int(img.size[0] * f)), max(1, int(img.size[1] * f)))
     return paint, old
+
+
+# ----------------------------------------------------------------------------------------------
+# Some downloads (e.g. old spec/gloss exports) lose their authored colors on import: every material comes in as the
+# same neutral gray, so tires, glass and rims all look like plastic. Rebuild sensible looks from the material names.
+ROLE_LOOKS = [  # (name regex, hex, metallic, roughness, alpha)
+    (re.compile(r'red.?glass|tail.?lens|rearlight', re.I), '#8a0f16', 0.0, 0.1, 0.8),
+    (re.compile(r'orange.?glass|turn|signal|amber', re.I), '#c4570c', 0.0, 0.1, 0.8),
+    (re.compile(r'dark.?glass|privacy', re.I), '#080b0e', 0.0, 0.05, 0.85),
+    (re.compile(r'glass|window|windshield|windscreen', re.I), '#101820', 0.0, 0.05, 0.45),
+    (re.compile(r'tire|tyre|rubber', re.I), '#161719', 0.0, 0.9, 1.0),
+    (re.compile(r'chrome|mirror(?!_?paint)', re.I), '#d4d7db', 1.0, 0.12, 1.0),
+    (re.compile(r'rim|alloy|wheel', re.I), '#a9adb2', 0.9, 0.3, 1.0),
+    (re.compile(r'interior|seat|dash|carpet', re.I), '#1b1c1f', 0.0, 0.85, 1.0),
+    (re.compile(r'black|plastic|trim|grill', re.I), '#141517', 0.0, 0.6, 1.0),
+]
+
+
+def _lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def restore_role_colors():
+    fixed = []
+    for m in bpy.data.materials:
+        if m.name == 'body_paint':
+            continue
+        bsdf, bc = base_color_info(m)
+        if bsdf is None or bc.links:
+            continue
+        r, g, b, a = bc.default_value
+        # Lost colors show up as one shared neutral gray (all channels equal, fully opaque, mid brightness).
+        if not (abs(r - g) < 0.005 and abs(g - b) < 0.005 and 0.3 < r < 0.8 and a > 0.99):
+            continue
+        for rx, hx, met, rough, alpha in ROLE_LOOKS:
+            if rx.search(m.name):
+                h = hx.lstrip('#')
+                bc.default_value = tuple(_lin(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4)) + (1.0,)
+                bsdf.inputs['Metallic'].default_value = met
+                bsdf.inputs['Roughness'].default_value = rough
+                if alpha < 1:
+                    bsdf.inputs['Alpha'].default_value = alpha
+                    if hasattr(m, 'surface_render_method'):
+                        m.surface_render_method = 'BLENDED'
+                    if hasattr(m, 'blend_method'):
+                        try:
+                            m.blend_method = 'BLEND'
+                        except Exception:
+                            pass
+                    m.use_backface_culling = True
+                fixed.append(m.name)
+                break
+    if fixed:
+        log(f'restored lost colors on {len(fixed)} neutral-gray materials from their names: {fixed}')
 
 
 # ----------------------------------------------------------------------------------------------
@@ -387,12 +514,22 @@ def decimate(objs, target):
     log(f'decimated to {now:,} triangles (budget {target:,})')
 
 
+def double_side_opaque():
+    """Open door/panel shells sometimes face inward after import; render both sides of every opaque material so no
+    panel can vanish through back-face culling (glass keeps culling to avoid sorting artifacts)."""
+    for m in bpy.data.materials:
+        bsdf, _ = base_color_info(m)
+        translucent = bsdf is not None and bsdf.inputs['Alpha'].default_value < 0.99
+        m.use_backface_culling = translucent
+
+
 def finish_shading(objs):
     limit = math.radians(38)
     for o in objs:
         bm = bmesh.new()
         bm.from_mesh(o.data)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        # No recalc_face_normals here: imported shells (door skins, panels) are often open, and recalculating
+        # them can flip a whole panel inward so it vanishes with back-face culling. Decimation keeps the winding.
         for e in bm.edges:
             e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0.0) > limit)
         for f in bm.faces:
@@ -474,6 +611,8 @@ def verify(path, kind, target, src_tris):
     real = REAL[kind]
     assert abs(L - real['L']) < 0.05, f'length {L:.3f} != {real["L"]}'
     assert abs(lo[1]) < 0.02, f'tires not on y=0 (min y = {lo[1]:.3f})'
+    assert 0.75 * real['H'] < H < 1.25 * real['H'], f'height {H:.2f} m vs real {real["H"]} m: the car is probably mis-oriented (try --up)'
+    assert 0.8 * real['W'] < W < 1.25 * real['W'], f'width {W:.2f} m vs real {real["W"]} m (mirrors add ~10%): wrong axes or stray geometry'
     assert abs((lo[0] + hi[0]) / 2) < 0.05, 'not centered on x'
     log(f'verified {os.path.basename(path)}: {tris:,} tris, {W:.2f}W x {L:.2f}L x {H:.2f}H m, min y {lo[1]:+.3f}, {os.path.getsize(path) / 1e6:.2f} MB')
     return tris
@@ -502,12 +641,14 @@ def main():
     objs = import_and_flatten(os.path.abspath(inp))
     objs = drop_junk(objs)
     src_tris = total_tris()
-    orient(objs, a['forward'])
+    orient(objs, a['forward'], a['up'])
     scale_center_ground(objs, a['kind'])
     paint, _ = fix_materials(objs, a['textures'])
+    restore_role_colors()
     decimate(objs, a['target'])
     objs = meshes()
     finish_shading(objs)
+    double_side_opaque()
     root = finalize_scene(objs, paint, a['kind'])
     out = os.path.abspath(a['out'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
