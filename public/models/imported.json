@@ -1,0 +1,17 @@
+{
+  "civic_sedan_2027.glb": {
+    "kind": "civic_sedan",
+    "source": "raw_models/civic_sedan.glb",
+    "triangles": 22480
+  },
+  "crv_2027.glb": {
+    "kind": "crv",
+    "source": "raw_models/crv.glb",
+    "triangles": 23225
+  },
+  "passport_2027.glb": {
+    "kind": "passport",
+    "source": "raw_models/passport.glb",
+    "triangles": 21937
+  }
+}
