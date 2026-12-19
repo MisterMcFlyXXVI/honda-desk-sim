@@ -1,0 +1,107 @@
+:root {
+  --bg: #0b0d10;
+  --panel: #14181d;
+  --panel-2: #1b2128;
+  --line: #262d36;
+  --text: #eef1f4;
+  --dim: #8d97a3;
+  --red: #cc0000;
+  --good: #4fd18b;
+  --warn: #ffb347;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; margin: 0; background: var(--bg); }
+body {
+  color: var(--text);
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button { font: inherit; color: inherit; }
+
+/* Target viewport: iPhone 390x844 portrait. On bigger screens it is centered as a phone frame. */
+.app {
+  display: grid;
+  grid-template-rows: 45% auto minmax(0, 1fr);
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  max-height: 844px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.canvas-wrap { position: relative; min-height: 0; background: #bcd8f0; }
+.canvas-fail { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #223; }
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr auto;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-top: 2px solid var(--red);
+  border-bottom: 1px solid var(--line);
+}
+.stat { display: flex; flex-direction: column; min-width: 0; }
+.stat-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.stat-value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-value.good { color: var(--good); }
+.stat-value.warn { color: var(--warn); }
+
+.step-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--red);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
+}
+.step-num { opacity: 0.75; }
+
+.bottom { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; background: var(--panel-2); }
+.drawer {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 12px 12px 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.rail { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.rail li { flex: 1 1 0; min-width: 0; }
+.rail button {
+  width: 100%; min-height: 40px; padding: 0 2px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--dim); font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.rail button.done { color: var(--text); }
+.rail button.on { background: var(--red); border-color: var(--red); color: #fff; }
+
+.card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: 0.02em; }
+.goal { margin: 0 0 10px; color: var(--dim); }
+.quote { margin: 0; font-style: italic; }
+
+.row { display: flex; gap: 10px; }
+.btn {
+  flex: 1; min-height: 48px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); font-weight: 700;
+}
+.btn.primary { background: var(--red); border-color: var(--red); }
+.btn.ghost { background: transparent; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.35; }
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.tabbar button { min-height: 52px; border: 0; background: none; color: var(--dim); font-size: 13px; font-weight: 700; }
+.tabbar button.on { color: #fff; box-shadow: inset 0 2px 0 var(--red); }
