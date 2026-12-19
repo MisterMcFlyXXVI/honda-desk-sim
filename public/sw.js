@@ -1,5 +1,5 @@
 // Minimal app-shell service worker: network-first for navigations, cache-first for static assets.
-const CACHE = 'honda-desk-sim-v2';
+const CACHE = 'honda-desk-sim-v3';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest'])));

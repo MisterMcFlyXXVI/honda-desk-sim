@@ -8,3 +8,4 @@ screenshots
 # Raw downloads (licensed third-party content). Only the credits file is tracked.
 raw_models/*
 !raw_models/CREDITS.md
+tmp/

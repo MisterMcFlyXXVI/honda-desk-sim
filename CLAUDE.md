@@ -18,7 +18,20 @@ React 19 + Vite + TypeScript (strict) + **vanilla Three.js** (no react-three-fib
 - `npm run preview` - serve `dist/` on :4173
 - `npm run bake` - regenerate every GLB in `public/models/` (needs Python 3.13 and `pip install -r scripts/bpy/requirements.txt`).
 - `npm run validate:catalog` - schema check for `src/data/honda-catalog.json` / `used-breakpoints.json`.
-- `npm run shot` - Playwright screenshots at 390x844 (see "Visual verification")
+- `npm test` - vitest: game logic (shift generator, questions, quotes, finance, payout, reducer, used-facts evidence).
+- `npm run shot` - Playwright smoke screenshots at 390x844 (see "Visual verification")
+- `npm run verify:3d` - the spec screenshot set into `tmp/verify/` (named cars/paints/cameras, Walkaround pop-up, Price Match worksheet, Discovery, F&I). Exits non-zero on console/WebGL errors, blank canvas, horizontal scroll or touch targets < 44px.
+
+## Game loop (Phase 1, `src/game/`)
+A **shift** (`customers.ts: generateShift(seed)`) is 3-5 customers, fully determined by a seed (`rng.ts`, mulberry32). Each customer: budget, need tags, credit score/tier (A-D), cash down, `monthlyMax`, and either a **new 2026/2027** CR-V / Civic Sedan / Passport or a **used** CR-V / Civic / Passport. The target is generated first and the needs/budget derived from it, so Discovery has exactly one fitting card (`fits()`; tests assert it).
+1. **Discovery** - 4 cards (target + 3 non-fitting). Right: CSI +3. Wrong: CSI -6, streak reset, card disabled, patience -18.
+2. **Walkaround** - 3 multiple-choice pop-ups (`questions.ts`): horsepower, towing, combined mpg, Honda Sensing, key upgrades over the next trim down, 2027-vs-2026 delta, all read from `honda-catalog.json`; used units use `src/data/used-facts.ts` (each fact is backed by a `honda_info_center` breakpoint, checked in tests). Right: CSI +2, streak +0.25. Wrong: CSI -5, streak reset, and the question returns as "Review" **2 customers later** (`profile.review`, clock = `profile.seen`).
+3. **Price Match** - worksheet vs a competing quote (`quotes.ts`). `classifyQuote` is the rule: MATCH only for identical VIN/year/model/trim/options + written & signed + lower total. Baits: different year, lower trim, hidden fees, verbal/screenshot, different VIN. Used units can never be an identical VIN, so used quotes are always HOLD. Wrong: CSI -10, streak reset, commission -$100 (refused a legit match) or -$150 (matched a bait).
+4. **F&I** - Honda Care VSC eligibility check (under 3 yr / 36,000 mi; factory 3/36 and 5/60 remaining shown), APR tier from the credit score, term 36/48/60/72, products (VSC, GAP, Tire & Wheel). Wrong tier -8, over `monthlyMax` -6, selling an ineligible VSC -8.
+5. **Delivery** - CSI survey and commission: (base + $75/product) x CSI multiplier (<70 0.5, 70-84 1.0, 85-94 1.25, 95+ 1.5) x streak (cap 2.0) x plaque 1.1, minus penalties. Patience (0-100) drains on wrong answers and each step; at 0 the customer walks (CSI -15).
+**Persisted** (`localStorage` key `honda-desk-sim.profile.v1`): bank, owned desk upgrades, garage car/paint, review queue, lifetime stats. Mid-shift state is not saved. **My Desk**: Dual Monitors (Spec Sheet button), Espresso Machine (patience drains 30% slower), Top Producer Plaque (+10%). **My Garage**: personal-car trade-up ladder + paint.
+**Training estimates, not Honda data:** used prices, APR tiers (4.9/6.4/8.9/12.9%, used +1.0), the 6% + $500 tax/fees, product prices, commission numbers. Catalog MSRPs, specs and used facts are verified data.
+**Dev/test URL params** (`App.tsx`): `?vehicle=<catalog id>&paint=<code>&camera=hero|front|wheels|rear&seed=<n>&stage=<STAGE>`; `seed` starts a deterministic shift (first customer targets `vehicle`) and `stage` jumps with the target already picked.
 
 ## Layout: iPhone 390x844 portrait (mobile-first)
 `.app` is a 3-row grid, capped at 390x844 and centered on larger screens:
@@ -30,8 +43,8 @@ React 19 + Vite + TypeScript (strict) + **vanilla Three.js** (no react-three-fib
 Rules: touch targets >= 44px tall; primary action buttons live in the lower half; respect `env(safe-area-inset-*)`; no hover-only UI; no horizontal page scroll; use `100dvh`, never `100vh`.
 
 ## Folders
-- `src/data/` static game data (stages, tabs, paints). No logic.
-- `src/game/` state and rules (`useDeal` reducer). No DOM, no Three.js.
+- `src/data/` static game data (stages, tabs, paints, `used-facts.ts`, `upgrades.ts`). No logic.
+- `src/game/` state and rules. No DOM, no Three.js (only `progression.ts` touches `localStorage`). See "Game loop".
 - `src/components/` React UI.
 - `src/three/` Three.js scene, GLB helpers, naming contract.
 - `scripts/bpy/` Blender (bpy) scripts that produce/export the GLBs.
