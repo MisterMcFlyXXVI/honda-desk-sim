@@ -1,7 +1,7 @@
 import type { Dispatch } from 'react';
 import { findVehicle } from '../data/catalog';
 import { DESK_UPGRADES, GARAGE_LADDER } from '../data/upgrades';
-import { garagePaintCode, garageVehicleId, has, nextGarage } from '../game/progression';
+import { garagePaintCode, garageVehicleId, has, nextGarage, streakLabel } from '../game/progression';
 import type { DealAction, DealState } from '../game/useDeal';
 import { vehicleLabel } from '../three/catalogModel';
 import { usd } from './StagePanels';
@@ -16,9 +16,10 @@ export function Lobby({ deal, dispatch }: P) {
   return (
     <>
       <div className="card" data-testid="lobby">
-        <h2>Ready for your shift?</h2>
-        <p className="goal">3-5 customers, each through Discovery, Walkaround, Price Match, F&amp;I and Delivery. Fixed price: no haggling, no four-square.</p>
+        <h2>Saturday Shift · 9 AM to 6 PM</h2>
+        <p className="goal">Sell 3 cars before closing. Work fast and clean to build your streak to FLOOR SHARK. Fixed price: no haggling.</p>
         <ul className="specs">
+          <li>3-5 customers: Discovery, Walkaround, Price Match sheet, F&amp;I, Delivery.</li>
           <li>Shifts {st.shifts} · Delivered {st.delivered} · Walked {st.walked}</li>
           <li>Best shift {usd(st.best)} · Answers {st.correct} right / {st.wrong} wrong</li>
           {deal.profile.review.length > 0 && <li>{deal.profile.review.length} missed question(s) queued for review</li>}
@@ -26,7 +27,7 @@ export function Lobby({ deal, dispatch }: P) {
       </div>
       <div className="actions">
         <button className="btn primary" onClick={() => dispatch({ type: 'START_SHIFT', seed: (Date.now() & 0x7fffffff) >>> 0 })}>
-          Start shift
+          Clock in
         </button>
       </div>
     </>
@@ -41,8 +42,9 @@ export function Summary({ deal, dispatch }: P) {
       <div className="card" data-testid="summary">
         <h2>Shift complete</h2>
         <ul className="specs">
+          <li>Quota {s.delivered}/{s.quota} · {s.delivered >= s.quota ? 'QUOTA MET' : 'QUOTA MISSED'}</li>
           <li>Delivered {s.delivered} · Walked {s.walked}</li>
-          <li>Final CSI {deal.csi}% · Streak x{deal.streak.toFixed(2)}</li>
+          <li>Final CSI {deal.csi}% · Streak {streakLabel(deal.streak)}</li>
           <li className="total-line">Commission this shift {usd(s.commission)}</li>
           <li>Bank {usd(deal.profile.bank)}: spend it on My Desk and My Garage.</li>
         </ul>

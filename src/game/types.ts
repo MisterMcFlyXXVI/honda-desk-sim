@@ -5,6 +5,16 @@ export type Need = 'towing' | 'efficiency' | 'family' | 'leather' | 'awd' | 'hyb
 export type CreditTier = 'A' | 'B' | 'C' | 'D';
 export type UsedModel = 'CR-V' | 'Civic' | 'Passport';
 
+/** Customer mood shown on the avatar badge. */
+export type Mood = 'Calm' | 'Impatient' | 'Impressed' | 'Walking';
+
+/** Floating HUD toast pop. */
+export interface HudPop {
+  id: number;
+  text: string;
+  kind: 'good' | 'bad' | 'spiff' | 'streak' | 'cash';
+}
+
 /** One unit on the lot: a new catalog vehicle or a used Honda. */
 export interface Candidate {
   id: string;
@@ -29,6 +39,8 @@ export interface Candidate {
 export interface Customer {
   id: string;
   name: string;
+  /** Deterministic avatar palette index (0-5). */
+  avatar: number;
   type: 'new' | 'used';
   needs: Need[];
   budget: number;

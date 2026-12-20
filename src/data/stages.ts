@@ -27,7 +27,7 @@ export const STAGE_INFO: Record<StageId, StageInfo> = {
   'PRICE MATCH': {
     id: 'PRICE MATCH',
     label: 'Price Match',
-    goal: 'No haggling. Match only a verified written quote for the identical VIN/trim/options.',
+    goal: 'No haggling. Match only a verified written quote for the same year, model, trim and equipment.',
     customerLine: '"The dealer down the road quoted me less."',
   },
   'F&I': {

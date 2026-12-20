@@ -4,9 +4,11 @@ import { USED_FACTS } from '../data/used-facts';
 import breakpoints from '../data/used-breakpoints.json';
 import { fits, generateShift, SHOWABLE, USED_YEARS } from './customers';
 import { evaluateFi, factoryCoverage, monthlyMaxFor, outTheDoor, payment, tierFor, unitAge, vscEligible } from './finance';
-import { csiMultiplier, defaultProfile, payoutFor, queueMiss, takeDueReviews } from './progression';
+import { csiMultiplier, defaultProfile, payoutFor, queueMiss, STREAK_CAP, streakLabel, streakMultiplier, takeDueReviews } from './progression';
 import { newVehicleQuestions } from './questions';
-import { classifyQuote, makeQuote, totalOut } from './quotes';
+import { classifyQuote, gradeStamp, makeQuote, quoteDefects, SUSPECT_LINES, totalOut, type Quote } from './quotes';
+import { avatarIndexFor, AVATAR_COUNT, AVATAR_PALETTE, initialsFor, MOOD_FACE, MOOD_LINE, MOODS, moodFor } from './mood';
+import { advanceClock, DAILY_QUOTA, formatClock, MINUTES_PER_SECOND, patienceBand, SHIFT_END_MIN, SHIFT_START_MIN, shiftProgress } from './shift-clock';
 import { mulberry32 } from './rng';
 import { createInitial, reducer, type DealAction, type DealState } from './useDeal';
 import { carFileFor, togglesFor, wheelPackFor } from '../three/catalogModel';
@@ -212,19 +214,50 @@ describe('competing quotes', () => {
         if (q.kind === 'legit') {
           expect(q.correct).toBe('MATCH');
           expect(totalOut(q)).toBeLessThan(c.target.price);
+          expect(quoteDefects(c.target, q)).toEqual([]);
+          expect(q.vin).not.toBe(c.target.vin);
         } else expect(q.correct).toBe('HOLD');
-        if (c.type === 'used') expect(q.correct).toBe('HOLD');
         if (q.kind === 'bait-fees') expect(totalOut(q)).toBeGreaterThanOrEqual(c.target.price);
       }
     }
-    expect(seen).toEqual(new Set(['legit', 'bait-year', 'bait-trim', 'bait-fees', 'bait-verbal', 'bait-vin']));
+    expect(seen).toEqual(new Set(['legit', 'bait-year', 'bait-trim', 'bait-fees', 'bait-verbal', 'bait-equipment']));
   });
-  it('a lower, identical quote on an unsigned document is still held', () => {
+  it('a different VIN is never a hold: same year/model/trim/equipment on a signed, lower quote matches', () => {
     const c = generateShift(3)[0]!;
     const q = makeQuote(mulberry32(1), c.target, 'legit');
+    expect(q.vin).not.toBe(c.target.vin);
+    expect(quoteDefects(c.target, q)).toEqual([]);
+    expect(classifyQuote(c.target, q)).toBe('MATCH');
+    expect(classifyQuote(c.target, { ...q, vin: 'X' + q.vin.slice(1) })).toBe('MATCH');
     expect(classifyQuote(c.target, { ...q, doc: 'verbal' })).toBe('HOLD');
+    expect(classifyQuote(c.target, { ...q, doc: 'screenshot' })).toBe('HOLD');
     expect(classifyQuote(c.target, { ...q, price: c.target.price })).toBe('HOLD');
-    expect(classifyQuote(c.target, { ...q, vin: 'X' + q.vin.slice(1) })).toBe('HOLD');
+    expect(classifyQuote(c.target, { ...q, year: c.target.year - 1 })).toBe('HOLD');
+    expect(classifyQuote(c.target, { ...q, trim: `${c.target.trim} Lower` })).toBe('HOLD');
+    expect(classifyQuote(c.target, { ...q, options: q.options.slice(1) })).toBe('HOLD');
+    expect(quoteDefects(c.target, { ...q, year: c.target.year - 1 })).toEqual(['year']);
+    expect(quoteDefects(c.target, { ...q, options: q.options.slice(1) })).toEqual(['equipment']);
+    expect(quoteDefects(c.target, { ...q, fees: [{ label: 'Dealer prep', amount: 995 }] })).toEqual(['fees']);
+    expect(quoteDefects(c.target, { ...q, doc: 'verbal' })).toEqual(['doc']);
+    expect(classifyQuote(c.target, { ...q, fees: [{ label: 'Dealer prep', amount: 995 }] })).toBe('HOLD');
+  });
+  it('used units can match a written quote for the same year, model and comparable mileage with no fees', () => {
+    const used = SEEDS.flatMap((seed) => generateShift(seed)).find((c) => c.type === 'used')!;
+    const q = makeQuote(mulberry32(2), used.target, 'legit');
+    expect(q.doc).toBe('written-signed');
+    expect(q.fees).toEqual([]);
+    expect(q.vin).not.toBe(used.target.vin);
+    expect(q.year).toBe(used.target.year);
+    expect(q.model).toBe(used.target.model);
+    expect(totalOut(q)).toBeLessThan(used.target.price);
+    expect(quoteDefects(used.target, q)).toEqual([]);
+    expect(classifyQuote(used.target, q)).toBe('MATCH');
+    // A much higher-mileage used quote is a real equipment/condition trap.
+    const highMiles = { ...q, options: q.options.map((o) => (o.startsWith('Mileage:') ? 'Mileage: 250,000' : o)) };
+    expect(quoteDefects(used.target, highMiles)).toEqual(['equipment']);
+    expect(classifyQuote(used.target, highMiles)).toBe('HOLD');
+    expect(classifyQuote(used.target, { ...q, year: used.target.year - 1 })).toBe('HOLD');
+    expect(classifyQuote(used.target, { ...q, doc: 'verbal' })).toBe('HOLD');
   });
 });
 
@@ -264,10 +297,15 @@ describe('finance', () => {
 });
 
 describe('progression', () => {
-  it('pays by CSI band, streak and plaque', () => {
+  it('pays by CSI band, streak, spiff and plaque', () => {
     expect([csiMultiplier(60), csiMultiplier(70), csiMultiplier(90), csiMultiplier(97)]).toEqual([0.5, 1, 1.25, 1.5]);
+    expect([streakLabel(1), streakLabel(2), streakLabel(3), streakLabel(4), streakLabel(9)]).toEqual(['x1', 'x2', 'x3', 'FLOOR SHARK', 'FLOOR SHARK']);
+    expect([streakMultiplier(1), streakMultiplier(3), streakMultiplier(9)]).toEqual([1, 3, STREAK_CAP]);
     expect(payoutFor({ used: false, products: 2, csi: 90, streak: 1.5, plaque: false, penalty: 0 }).total).toBe(Math.round(400 * 1.25 * 1.5));
-    expect(payoutFor({ used: false, products: 0, csi: 90, streak: 9, plaque: true, penalty: 0 }).total).toBe(Math.round(250 * 1.25 * 2 * 1.1));
+    expect(payoutFor({ used: false, products: 0, csi: 90, streak: 9, plaque: true, penalty: 0 }).total).toBe(Math.round(250 * 1.25 * STREAK_CAP * 1.1));
+    const withSpiff = payoutFor({ used: false, products: 1, csi: 90, streak: 2, plaque: false, penalty: 100, spiff: 250 });
+    expect(withSpiff.spiff).toBe(250);
+    expect(withSpiff.total).toBe(Math.round(325 * 1.25 * 2) + 250 - 100);
     expect(payoutFor({ used: true, products: 0, csi: 50, streak: 1, plaque: false, penalty: 500 }).total).toBe(0);
   });
   it('re-queues a missed question two customers later', () => {
@@ -283,6 +321,205 @@ describe('progression', () => {
   });
 });
 
+describe('Saturday shift clock & pacing', () => {
+  it('compresses 9:00 AM to 6:00 PM and maps patience bands', () => {
+    expect(formatClock(SHIFT_START_MIN)).toBe('9:00 AM');
+    expect(formatClock(12 * 60)).toBe('12:00 PM');
+    expect(formatClock(SHIFT_END_MIN)).toBe('6:00 PM');
+    expect(shiftProgress(SHIFT_START_MIN)).toBe(0);
+    expect(shiftProgress(SHIFT_END_MIN)).toBe(1);
+    expect(advanceClock(SHIFT_START_MIN, 10)).toBeCloseTo(SHIFT_START_MIN + 10 * MINUTES_PER_SECOND, 6);
+    expect(MINUTES_PER_SECOND).toBeCloseTo(1.8, 6);
+    expect(DAILY_QUOTA).toBe(3);
+    expect([patienceBand(80), patienceBand(50), patienceBand(20)]).toEqual(['ok', 'warn', 'danger']);
+  });
+  it('TICK advances the clock, drains patience, and closes the shift at 6 PM', () => {
+    let s = createInitial({ seed: 3 });
+    expect(s.clockMin).toBe(SHIFT_START_MIN);
+    s = reducer(s, { type: 'TICK', seconds: 10 });
+    expect(s.clockMin).toBeGreaterThan(SHIFT_START_MIN);
+    expect(s.patience).toBeLessThan(100);
+    expect(s.patience).toBeGreaterThan(0);
+    expect(s.phase).toBe('DEAL');
+    const late = { ...createInitial({ seed: 3 }), clockMin: SHIFT_END_MIN - 1 };
+    const closed = reducer(late, { type: 'TICK', seconds: 2 });
+    expect(closed.phase).toBe('SUMMARY');
+    expect(closed.clockMin).toBe(SHIFT_END_MIN);
+    expect(closed.cur).toBeNull();
+  });
+  it('turns the customer Impatient when patience drops and Walking when it hits zero', () => {
+    let low = { ...createInitial({ seed: 3 }), patience: 30 };
+    low = reducer(low, { type: 'TICK', seconds: 1 });
+    expect(low.cur!.mood).toBe('Impatient');
+    expect(moodFor(low.cur!, low.patience)).toBe('Impatient');
+    let walk = { ...createInitial({ seed: 3 }), patience: 1 };
+    walk = reducer(walk, { type: 'TICK', seconds: 2 });
+    expect(walk.cur!.walked).toBe(true);
+    expect(walk.cur!.mood).toBe('Walking');
+    expect(walk.pops.some((p) => p.text === '-15 CSI')).toBe(true);
+    expect(walk.sfx?.kind).toBe('buzz');
+  });
+});
+
+describe('streak combo multiplier', () => {
+  it('climbs x1 -> x2 -> x3 -> FLOOR SHARK on fast correct answers and shatters on a wrong answer', () => {
+    let s = createInitial({ seed: 3, stage: 'WALKAROUND' });
+    const total = s.cur!.questions.length;
+    expect(total).toBeGreaterThanOrEqual(2);
+    for (let i = 0; i < total; i++) {
+      const q = s.cur!.questions[s.cur!.qIndex]!;
+      s = reducer(s, { type: 'ANSWER', index: q.correct, fast: true });
+      expect(s.streak).toBe(Math.min(STREAK_CAP, i + 2));
+      expect(s.pops.some((p) => p.kind === 'streak')).toBe(true);
+      s = reducer(s, { type: 'NEXT_QUESTION' });
+    }
+    expect(s.streak).toBe(STREAK_CAP);
+    expect(streakLabel(s.streak)).toBe('FLOOR SHARK');
+
+    let t = createInitial({ seed: 3, stage: 'WALKAROUND' });
+    const q0 = t.cur!.questions[0]!;
+    t = reducer(t, { type: 'ANSWER', index: q0.correct });
+    expect(t.streak).toBe(1);
+    t = reducer(t, { type: 'NEXT_QUESTION' });
+    const q1 = t.cur!.questions[t.cur!.qIndex]!;
+    t = reducer(t, { type: 'ANSWER', index: (q1.correct + 1) % 4, fast: true });
+    expect(t.streak).toBe(1);
+    expect(t.pops.some((p) => p.text === '-5 CSI')).toBe(true);
+  });
+});
+
+describe('interactive Competing Quote Sheet', () => {
+  type QState = DealState;
+  function findQuoteState(match: (q: Quote) => boolean): QState {
+    for (let seed = 1; seed <= 400; seed++) {
+      const s = createInitial({ seed, stage: 'PRICE MATCH' });
+      if (s.cur && match(s.cur.quote)) return s;
+    }
+    throw new Error('no matching quote state found');
+  }
+  it('lists suspect lines, toggles flags, and requires every defect flagged for a clean HOLD', () => {
+    expect(SUSPECT_LINES).toEqual(['year', 'trim', 'equipment', 'fees', 'doc']);
+    let s = findQuoteState((q) => q.kind === 'bait-fees');
+    expect(quoteDefects(s.cur!.customer.target, s.cur!.quote)).toEqual(['fees']);
+    s = reducer(s, { type: 'FLAG_LINE', line: 'fees' });
+    expect(s.cur!.flagged).toEqual(['fees']);
+    s = reducer(s, { type: 'FLAG_LINE', line: 'fees' });
+    expect(s.cur!.flagged).toEqual([]);
+
+    const missing = reducer(findQuoteState((q) => q.kind === 'bait-fees'), { type: 'STAMP', choice: 'HOLD', fast: true });
+    expect(missing.cur!.stamp).toMatchObject({ ok: false, choice: 'HOLD', delta: 0 });
+    expect(missing.cur!.penalty).toBe(0);
+    expect(missing.csi).toBe(85);
+    expect(missing.streak).toBe(1);
+    expect(missing.feedback?.text).toContain('missed');
+
+    let good = findQuoteState((q) => q.kind === 'bait-fees');
+    const priceBefore = good.cur!.dealPrice;
+    good = reducer(good, { type: 'FLAG_LINE', line: 'fees' });
+    good = reducer(good, { type: 'STAMP', choice: 'HOLD', fast: true });
+    expect(good.cur!.stamp).toMatchObject({ ok: true, choice: 'HOLD', delta: 150 });
+    expect(good.cur!.spiff).toBe(150);
+    expect(good.cur!.penalty).toBe(0);
+    expect(good.cur!.dealPrice).toBe(priceBefore);
+    expect(good.csi).toBe(94);
+    expect(good.streak).toBe(2);
+    expect(good.sfx?.kind).toBe('stampGood');
+    expect(good.pops.map((p) => p.text)).toContain('+$150 SPIFF');
+    expect(good.pops.map((p) => p.text)).toContain('STREAK x2');
+  });
+  it('stamps a clean MATCH green with a spiff and a bad MATCH red with a gross penalty', () => {
+    const legit = findQuoteState((q) => q.correct === 'MATCH');
+    expect(quoteDefects(legit.cur!.customer.target, legit.cur!.quote)).toEqual([]);
+    const green = reducer(legit, { type: 'STAMP', choice: 'MATCH', fast: true });
+    expect(green.cur!.stamp).toMatchObject({ ok: true, choice: 'MATCH', delta: 250 });
+    expect(green.cur!.spiff).toBe(250);
+    expect(green.cur!.dealPrice).toBe(legit.cur!.quote.price);
+    expect(green.pops.some((p) => p.text === '+$250 SPIFF' && p.kind === 'spiff')).toBe(true);
+    expect(green.csi).toBe(94);
+    expect(green.streak).toBe(2);
+
+    const bait = findQuoteState((q) => q.correct === 'HOLD');
+    const red = reducer(bait, { type: 'STAMP', choice: 'MATCH' });
+    expect(red.cur!.stamp).toMatchObject({ ok: false, choice: 'MATCH', delta: -150 });
+    expect(red.cur!.penalty).toBe(150);
+    expect(red.cur!.spiff).toBe(0);
+    expect(red.cur!.dealPrice).toBe(bait.cur!.customer.target.price);
+    expect(red.csi).toBe(80);
+    expect(red.streak).toBe(1);
+    expect(red.pops.some((p) => p.text === '-$150 GROSS')).toBe(true);
+    expect(red.sfx?.kind).toBe('stampBad');
+    // Once stamped, the sheet locks.
+    expect(reducer(red, { type: 'FLAG_LINE', line: 'year' }).cur!.flagged).toEqual(red.cur!.flagged);
+  });
+  it('matches a used unit on a signed, lower, no-fee quote even though the VIN differs', () => {
+    let used: QState | undefined;
+    for (let seed = 1; seed <= 2000 && !used; seed++) {
+      const s = createInitial({ seed, stage: 'PRICE MATCH' });
+      if (s.cur?.customer.target.kind === 'used' && s.cur.quote.kind === 'legit') used = s;
+    }
+    expect(used).toBeDefined();
+    expect(used!.cur!.quote.correct).toBe('MATCH');
+    expect(used!.cur!.quote.vin).not.toBe(used!.cur!.customer.target.vin);
+    expect(quoteDefects(used!.cur!.customer.target, used!.cur!.quote)).toEqual([]);
+    const green = reducer(used!, { type: 'STAMP', choice: 'MATCH', fast: true });
+    expect(green.cur!.stamp).toMatchObject({ ok: true, choice: 'MATCH', delta: 250 });
+    expect(green.cur!.spiff).toBe(250);
+    expect(green.cur!.dealPrice).toBe(used!.cur!.quote.price);
+  });
+  it('penalizes false flags on a clean quote and grades the pure helper', () => {
+    const clean = findQuoteState((q) => q.correct === 'MATCH');
+    const falseFlag = reducer(clean, { type: 'FLAG_LINE', line: 'year' });
+    const mis = reducer(falseFlag, { type: 'STAMP', choice: 'MATCH' });
+    expect(mis.cur!.stamp).toMatchObject({ ok: false, choice: 'MATCH', delta: 0 });
+    expect(mis.cur!.penalty).toBe(0);
+    expect(mis.cur!.spiff).toBe(0);
+    expect(mis.pops.some((p) => p.text === 'NO SPIFF')).toBe(true);
+
+    const c = generateShift(3)[0]!;
+    const legit = makeQuote(mulberry32(1), c.target, 'legit');
+    expect(gradeStamp(c.target, legit, 'MATCH', []).ok).toBe(true);
+    expect(gradeStamp(c.target, legit, 'HOLD', []).penalty).toBe(100);
+  });
+});
+
+describe('customer avatars and moods', () => {
+  it('assigns distinct avatar indexes and gives every mood a face and micro-copy', () => {
+    const seen = new Set<number>();
+    for (const seed of SEEDS.slice(0, 30)) {
+      for (const c of generateShift(seed)) {
+        expect(c.avatar).toBeGreaterThanOrEqual(0);
+        expect(c.avatar).toBeLessThan(AVATAR_COUNT);
+        seen.add(c.avatar);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    expect(AVATAR_PALETTE).toHaveLength(AVATAR_COUNT);
+    expect(initialsFor('Maria Alvarez')).toBe('MA');
+    expect(avatarIndexFor('Maria Alvarez')).toBeLessThan(AVATAR_COUNT);
+    expect(MOODS).toEqual(['Calm', 'Impatient', 'Impressed', 'Walking']);
+    for (const m of MOODS) {
+      expect(MOOD_FACE[m]).toBeTruthy();
+      expect(MOOD_LINE[m].length).toBeGreaterThan(5);
+    }
+    expect(moodFor({ walked: true, mood: 'Impressed' }, 100)).toBe('Walking');
+    expect(moodFor({ walked: false, mood: 'Calm' }, 20)).toBe('Impatient');
+    expect(moodFor({ walked: false, mood: 'Impressed' }, 90)).toBe('Impressed');
+    expect(moodFor({ walked: false, mood: 'Calm' }, 90)).toBe('Calm');
+  });
+  it('sets Impressed after a good answer and keeps customer lines snappy', () => {
+    let s = createInitial({ seed: 3, stage: 'WALKAROUND' });
+    const q = s.cur!.questions[0]!;
+    s = reducer(s, { type: 'ANSWER', index: q.correct });
+    expect(s.cur!.mood).toBe('Impressed');
+    for (const seed of SEEDS.slice(0, 20)) {
+      for (const c of generateShift(seed)) {
+        expect(c.line.length).toBeLessThan(180);
+        expect(c.line).toContain('here');
+      }
+    }
+  });
+});
+
 /** Plays one customer perfectly by reading the answers out of state. */
 function playPerfect(s: DealState): DealState {
   const step = (a: DealAction) => (s = reducer(s, a));
@@ -292,7 +529,8 @@ function playPerfect(s: DealState): DealState {
     step({ type: 'ANSWER', index: cur().questions[i]!.correct });
     step({ type: 'NEXT_QUESTION' });
   }
-  step({ type: 'QUOTE', choice: cur().quote.correct });
+  for (const line of quoteDefects(cur().customer.target, cur().quote)) step({ type: 'FLAG_LINE', line });
+  step({ type: 'STAMP', choice: cur().quote.correct, fast: true });
   step({ type: 'TO_FI' });
   const c = cur().customer;
   step({ type: 'FI_VSC', answer: vscEligible(unitAge(c.target.kind, c.target.year, c.target.mileage)) });
@@ -317,6 +555,8 @@ describe('deal reducer', () => {
       expect(s.phase).toBe('SUMMARY');
       expect(s.csi).toBeGreaterThanOrEqual(95);
       expect(s.shift!.delivered).toBe(n);
+      expect(s.shift!.delivered).toBeGreaterThanOrEqual(DAILY_QUOTA);
+      expect(s.shift!.quota).toBe(DAILY_QUOTA);
       expect(s.profile.bank).toBe(s.shift!.commission);
       expect(s.profile.bank).toBeGreaterThan(0);
     }

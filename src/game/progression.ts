@@ -46,11 +46,20 @@ export const BASE_NEW = 250;
 export const BASE_USED = 200;
 export const PER_PRODUCT = 75;
 export const PLAQUE_BONUS = 1.1;
-export const STREAK_CAP = 2;
+/** 1x, 2x, 3x, and 4 = FLOOR SHARK. */
+export const STREAK_CAP = 4;
+
+/** Display label for the combo multiplier: 1x, 2x, 3x or FLOOR SHARK. */
+export const streakLabel = (streak: number): string => {
+  const lvl = Math.min(STREAK_CAP, Math.max(1, Math.floor(streak)));
+  return lvl >= STREAK_CAP ? 'FLOOR SHARK' : `x${lvl}`;
+};
+export const streakMultiplier = (streak: number): number => Math.min(STREAK_CAP, Math.max(1, streak));
 
 export interface Payout {
   base: number;
   products: number;
+  spiff: number;
   csiMult: number;
   streakMult: number;
   plaque: number;
@@ -58,14 +67,15 @@ export interface Payout {
 }
 
 /** Commission on one delivery (training numbers). */
-export function payoutFor(i: { used: boolean; products: number; csi: number; streak: number; plaque: boolean; penalty: number }): Payout {
+export function payoutFor(i: { used: boolean; products: number; csi: number; streak: number; plaque: boolean; penalty: number; spiff?: number }): Payout {
   const base = i.used ? BASE_USED : BASE_NEW;
   const products = i.products * PER_PRODUCT;
+  const spiff = i.spiff ?? 0;
   const csiMult = csiMultiplier(i.csi);
-  const streakMult = Math.min(STREAK_CAP, Math.max(1, i.streak));
+  const streakMult = streakMultiplier(i.streak);
   const plaque = i.plaque ? PLAQUE_BONUS : 1;
-  const total = Math.max(0, Math.round((base + products) * csiMult * streakMult * plaque) - i.penalty);
-  return { base, products, csiMult, streakMult, plaque, total };
+  const total = Math.max(0, Math.round((base + products) * csiMult * streakMult * plaque) + spiff - i.penalty);
+  return { base, products, spiff, csiMult, streakMult, plaque, total };
 }
 
 export const nextGarage = (p: Profile) => GARAGE_LADDER[p.garageIndex + 1];

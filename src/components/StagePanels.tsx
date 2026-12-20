@@ -1,10 +1,14 @@
-import { useEffect, useRef, type Dispatch } from 'react';
+import { useEffect, useRef, type Dispatch, type ReactNode } from 'react';
 import { findVehicle } from '../data/catalog';
 import { USED_FACTS } from '../data/used-facts';
 import { csiBand, has } from '../game/progression';
 import { coverageActive, evaluateFi, factoryCoverage, outTheDoor, PRODUCTS, productPrice, TERMS, TIERS, unitAge, USED_APR_ADDER, vscEligible } from '../game/finance';
-import { totalOut } from '../game/quotes';
+import { MOOD_LINE, moodFor } from '../game/mood';
+import { totalOut, type SuspectLine } from '../game/quotes';
+import { patienceBand } from '../game/shift-clock';
 import type { CurrentDeal, DealAction, DealState } from '../game/useDeal';
+import { CustomerAvatar } from './CustomerAvatar';
+import { formatClock } from '../game/shift-clock';
 
 export interface PanelProps {
   deal: DealState;
@@ -13,6 +17,17 @@ export interface PanelProps {
 }
 
 export const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+/** Answers within 6 seconds of seeing the prompt count as fast and bump the streak combo. */
+const FAST_MS = 6000;
+function useFastTimer(...resetOn: (string | number)[]) {
+  const start = useRef(Date.now());
+  useEffect(() => {
+    start.current = Date.now();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, resetOn);
+  return () => Date.now() - start.current <= FAST_MS;
+}
 
 function Toast({ deal }: { deal: DealState }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -32,15 +47,34 @@ function Toast({ deal }: { deal: DealState }) {
 export function CustomerStrip({ deal, cur }: { deal: DealState; cur: CurrentDeal }) {
   const c = cur.customer;
   const n = deal.shift ? `${deal.shift.index + 1}/${deal.shift.customers.length}` : '';
+  const mood = moodFor(cur, deal.patience);
+  const band = patienceBand(deal.patience);
   return (
-    <div className="cust-strip" data-testid="customer-strip">
-      <div className="cust-name">
-        <strong>{c.name}</strong>
-        <span className={`tag ${c.type}`}>{c.type === 'new' ? 'NEW' : 'USED'}</span>
-        <span className="dim">{n}</span>
-      </div>
-      <div className="meter" role="progressbar" aria-label="Customer patience" aria-valuenow={Math.max(0, Math.round(deal.patience))} aria-valuemin={0} aria-valuemax={100}>
-        <i style={{ width: `${Math.max(0, deal.patience)}%` }} className={deal.patience < 35 ? 'low' : ''} />
+    <div className={`cust-strip ${cur.walked ? 'walked' : ''}`} data-testid="customer-strip" data-mood={mood}>
+      <CustomerAvatar name={c.name} avatar={c.avatar} mood={mood} />
+      <div className="cust-main">
+        <div className="cust-name">
+          <strong>{c.name}</strong>
+          <span className={`tag ${c.type}`}>{c.type === 'new' ? 'NEW' : 'USED'}</span>
+          <span className={`mood-badge ${mood.toLowerCase()}`} data-testid="mood">
+            {mood}
+          </span>
+          <span className="dim">{n}</span>
+        </div>
+        <div
+          className={`meter ${band}`}
+          data-testid="patience"
+          data-band={band}
+          data-value={Math.round(deal.patience)}
+          role="progressbar"
+          aria-label="Customer patience"
+          aria-valuenow={Math.max(0, Math.round(deal.patience))}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <i className={band} style={{ width: `${Math.max(0, deal.patience)}%` }} />
+        </div>
+        <p className="mood-line">{MOOD_LINE[mood]}</p>
       </div>
     </div>
   );
@@ -50,7 +84,7 @@ function WalkedCard({ deal, dispatch }: { deal: DealState; dispatch: Dispatch<De
   return (
     <>
       <div className="card">
-        <h2>Customer left</h2>
+        <h2>They walked.</h2>
         <Toast deal={deal} />
       </div>
       <div className="actions">
@@ -64,11 +98,14 @@ function WalkedCard({ deal, dispatch }: { deal: DealState; dispatch: Dispatch<De
 
 export function Discovery({ deal, cur, dispatch }: PanelProps) {
   const c = cur.customer;
+  const fast = useFastTimer(cur.customer.id);
   const sel = deal.previewId && c.candidates.some((x) => x.id === deal.previewId && !cur.disabled.includes(x.id)) ? deal.previewId : null;
   return (
     <>
       <div className="card tight">
-        <p className="quote" data-testid="customer-line">{c.line}</p>
+        <p className="quote" data-testid="customer-line">
+          {c.line}
+        </p>
       </div>
       <Toast deal={deal} />
       <div className="cand-grid" role="radiogroup" aria-label="Vehicles to show">
@@ -86,7 +123,7 @@ export function Discovery({ deal, cur, dispatch }: PanelProps) {
         })}
       </div>
       <div className="actions">
-        <button className="btn primary" disabled={!sel} onClick={() => sel && dispatch({ type: 'PICK', id: sel })}>
+        <button className="btn primary" disabled={!sel} onClick={() => sel && dispatch({ type: 'PICK', id: sel, fast: fast() })}>
           Recommend this one
         </button>
       </div>
@@ -121,6 +158,7 @@ function SpecSheet({ cur }: { cur: CurrentDeal }) {
 
 export function Walkaround({ deal, cur, dispatch }: PanelProps) {
   const q = cur.questions[cur.qIndex];
+  const fast = useFastTimer(cur.customer.id, cur.qIndex);
   if (!q) return null;
   const done = cur.answer !== null;
   const last = cur.qIndex + 1 >= cur.questions.length;
@@ -138,7 +176,7 @@ export function Walkaround({ deal, cur, dispatch }: PanelProps) {
           {q.choices.map((ch, i) => {
             const state = !done ? '' : i === q.correct ? 'right' : i === cur.answer ? 'wrong' : 'dim';
             return (
-              <button key={ch} className={`choice ${state}`} disabled={done} onClick={() => dispatch({ type: 'ANSWER', index: i })}>
+              <button key={ch} className={`choice ${state}`} disabled={done} onClick={() => dispatch({ type: 'ANSWER', index: i, fast: fast() })}>
                 {ch}
               </button>
             );
@@ -161,47 +199,114 @@ export function Walkaround({ deal, cur, dispatch }: PanelProps) {
   );
 }
 
+/** Interactive Competing Quote Sheet: tap suspect lines to flag them, then slam a stamp. */
 export function PriceMatch({ deal, cur, dispatch }: PanelProps) {
   const q = cur.quote;
   const t = cur.customer.target;
   const decided = cur.choice !== null;
+  const fast = useFastTimer(cur.customer.id);
   const docText = q.doc === 'written-signed' ? 'Written & signed' : q.doc === 'screenshot' ? 'Text screenshot, unsigned' : 'Verbal only';
-  const rows: [string, React.ReactNode, React.ReactNode][] = [
-    ['VIN', <code key="a">{t.vin}</code>, <code key="b">{q.vin}</code>],
-    ['Year', t.year, q.year],
-    ['Model / trim', `${t.model} ${t.trim}`.trim(), `${q.model} ${q.trim}`.trim()],
-    ['Price', usd(t.price), usd(q.price)],
-    ['Fees', 'None', q.fees.length ? q.fees.map((f) => <div key={f.label}>{f.label} {usd(f.amount)}</div>) : 'None'],
-    ['Document', 'Our fixed price', docText],
-    ['Options', t.options.map((o) => <div key={o}>{o}</div>), q.options.map((o) => <div key={o}>{o}</div>)],
+  const vinDiffers = q.vin !== t.vin;
+  const rows: { line: SuspectLine; label: string; ours: ReactNode; theirs: ReactNode }[] = [
+    { line: 'year', label: 'Year', ours: t.year, theirs: q.year },
+    { line: 'trim', label: 'Trim', ours: `${t.model} ${t.trim}`.trim(), theirs: `${q.model} ${q.trim}`.trim() },
+    {
+      line: 'equipment',
+      label: 'Equipment',
+      ours: t.options.map((o) => <div key={o}>{o}</div>),
+      theirs: q.options.map((o) => <div key={o}>{o}</div>),
+    },
+    { line: 'fees', label: 'Fees', ours: 'None', theirs: q.fees.length ? q.fees.map((f) => <div key={f.label}>{f.label} {usd(f.amount)}</div>) : 'None' },
+    { line: 'doc', label: 'Doc', ours: 'Fixed price', theirs: docText },
   ];
+  const resultText = cur.stamp ? (cur.stamp.delta > 0 ? `+$${cur.stamp.delta} SPIFF` : cur.stamp.delta < 0 ? `-$${Math.abs(cur.stamp.delta)} GROSS` : 'NO SPIFF') : '';
   return (
     <>
-      <p className="quote sm" style={{ margin: 0 }}>"{q.dealer} quoted me less. Will you match it?"</p>
-      <div className="card ws" data-testid="worksheet">
+      <p className="quote sm" style={{ margin: 0 }}>
+        &quot;{q.dealer} says they beat us. Check the sheet · {formatClock(deal.clockMin)}.&quot;
+      </p>
+      <div className={`card quote-sheet ${decided ? 'decided' : ''}`} data-testid="quote-sheet" data-dealer={q.dealer}>
+        <div className="sheet-title">
+          COMPETING QUOTE SHEET <span className="dim">· tap suspect lines</span>
+        </div>
         <div className="ws-head">
           <span />
           <b>Our unit</b>
           <b>{q.dealer}</b>
         </div>
-        {rows.map(([k, a, b]) => (
-          <div className="ws-row" key={k}>
-            <span className="dim">{k}</span>
-            <span>{a}</span>
-            <span>{b}</span>
+        <div className="ws-row ws-info" data-testid="quote-vin">
+          <span className="ws-label">VIN</span>
+          <span className="ws-ours">
+            <code>{t.vin}</code>
+          </span>
+          <span className="ws-theirs">
+            <code>{q.vin}</code>
+            {vinDiffers && <em className="ws-note">Dealer Trade / Locate Check</em>}
+          </span>
+        </div>
+        {rows.map((r) => {
+          const on = cur.flagged.includes(r.line);
+          return (
+            <button
+              type="button"
+              key={r.line}
+              className={`ws-row tappable ${on ? 'flagged' : ''}`}
+              data-line={r.line}
+              data-flagged={on ? 'true' : 'false'}
+              aria-pressed={on}
+              aria-label={`${r.label} line, ${on ? 'flagged' : 'not flagged'}`}
+              disabled={decided}
+              onClick={() => dispatch({ type: 'FLAG_LINE', line: r.line })}
+            >
+              <span className="ws-label">
+                {r.label}
+                {on && (
+                  <b className="ws-flag" aria-hidden="true">
+                    !
+                  </b>
+                )}
+              </span>
+              <span className="ws-ours">{r.ours}</span>
+              <span className="ws-theirs">{r.theirs}</span>
+            </button>
+          );
+        })}
+        <div className="ws-row">
+          <span className="ws-label">Price</span>
+          <span>{usd(t.price)}</span>
+          <span>{usd(q.price)}</span>
+        </div>
+        {decided && (
+          <div className="ws-row total">
+            <span className="ws-label">Total</span>
+            <span>{usd(t.price)}</span>
+            <span>{usd(totalOut(q))}</span>
           </div>
-        ))}
-        {decided && <div className="ws-row total"><span className="dim">Their total</span><span /><span>{usd(totalOut(q))}</span></div>}
+        )}
       </div>
+      {decided && cur.stamp && (
+        <div
+          className={`stamp ${cur.stamp.ok ? 'green' : 'red'}`}
+          data-testid="stamp"
+          data-result={cur.stamp.ok ? 'green' : 'red'}
+          data-choice={cur.stamp.choice}
+          role="status"
+          aria-label={`${cur.stamp.label}: ${cur.stamp.ok ? 'correct' : 'wrong'}`}
+        >
+          <b>{cur.stamp.label}</b>
+          <span>{cur.stamp.ok ? 'CLEAN STAMP' : 'BAD CALL'}</span>
+          <em>{resultText}</em>
+        </div>
+      )}
       <Toast deal={deal} />
       <div className="actions">
         {!decided ? (
           <>
-            <button className="btn" onClick={() => dispatch({ type: 'QUOTE', choice: 'HOLD' })}>
-              Hold Fixed Price
+            <button type="button" className="btn stamp-btn hold" data-testid="stamp-hold" onClick={() => dispatch({ type: 'STAMP', choice: 'HOLD', fast: fast() })}>
+              HOLD FIXED PRICE
             </button>
-            <button className="btn primary" onClick={() => dispatch({ type: 'QUOTE', choice: 'MATCH' })}>
-              Price Match
+            <button type="button" className="btn stamp-btn match" data-testid="stamp-match" onClick={() => dispatch({ type: 'STAMP', choice: 'MATCH', fast: fast() })}>
+              MATCH PRICE
             </button>
           </>
         ) : (
@@ -220,6 +325,7 @@ export function Fi({ deal, cur, dispatch }: PanelProps) {
   const used = t.kind === 'used';
   const unit = unitAge(t.kind, t.year, t.mileage);
   const eligible = vscEligible(unit);
+  const fast = useFastTimer(cur.customer.id);
   const [bb, pt] = factoryCoverage(unit);
   const f = cur.fi;
   const done = f.result !== null;
@@ -289,7 +395,7 @@ export function Fi({ deal, cur, dispatch }: PanelProps) {
       <Toast deal={deal} />
       <div className="actions">
         {!done ? (
-          <button className="btn primary" disabled={f.vscAnswer === null || !f.tier || !f.term} onClick={() => dispatch({ type: 'FI_SUBMIT' })}>
+          <button className="btn primary" disabled={f.vscAnswer === null || !f.tier || !f.term} onClick={() => dispatch({ type: 'FI_SUBMIT', fast: fast() })}>
             Present &amp; close
           </button>
         ) : (
@@ -310,15 +416,20 @@ export function Delivery({ deal, cur, dispatch }: PanelProps) {
     <>
       <div className="card" data-testid="delivery">
         <h2>Delivery &amp; CSI survey</h2>
-        <p className="quote">"Thanks, {cur.customer.name.split(' ')[0]} drove off happy."</p>
+        <p className="quote">&quot;Thanks, {cur.customer.name.split(' ')[0]} drove off happy.&quot;</p>
         <p className="survey">
           {'★'.repeat(stars)}
           {'☆'.repeat(5 - stars)} <b>{deal.csi}%</b> <span className="dim">{csiBand(deal.csi)}</span>
         </p>
         {p && (
           <ul className="specs pay-list">
-            <li>Base {usd(p.base)} + products {usd(p.products)}</li>
-            <li>CSI x{p.csiMult} · Streak x{p.streakMult.toFixed(2)}{p.plaque > 1 ? ' · Plaque x1.1' : ''}</li>
+            <li>
+              Base {usd(p.base)} + products {usd(p.products)}
+              {p.spiff > 0 ? ` + spiffs ${usd(p.spiff)}` : ''}
+            </li>
+            <li>
+              CSI x{p.csiMult} · Streak {p.streakMult}x{p.plaque > 1 ? ' · Plaque x1.1' : ''}
+            </li>
             {cur.penalty > 0 && <li>Quote mistakes -{usd(cur.penalty)}</li>}
             <li className="total-line">Commission {usd(p.total)}</li>
           </ul>

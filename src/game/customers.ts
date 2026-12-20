@@ -2,6 +2,7 @@ import { CATALOG, findVehicle, type Vehicle } from '../data/catalog';
 import { USED_FACTS } from '../data/used-facts';
 import { CURRENT_MY, monthlyMaxFor } from './finance';
 import { pickLotReality, type LotReality } from './lot-reality';
+import { AVATAR_COUNT } from './mood';
 import { fakeVin, int, mulberry32, pick, sample, shuffle, type Rng } from './rng';
 import type { Candidate, CreditTier, Customer, Need, UsedModel } from './types';
 
@@ -128,7 +129,7 @@ function rollCredit(r: Rng): { tier: CreditTier; score: number } {
 function describe(name: string, needs: Need[], budget: number, kind: 'new' | 'used', score: number): string {
   const first = name.split(' ')[0];
   const wants = needs.map((n) => NEED_TEXT[n]).join(' and ');
-  return `"Hi, I'm ${first}. I'm looking for a ${kind === 'new' ? 'new 2026 or 2027' : '2015-2025 used'} Honda. I ${wants}. I can go up to ${usd(budget)}, and my credit score is around ${score}."`;
+  return `"${first} here. ${kind === 'new' ? 'New 2026 or 2027 Honda' : 'Used 2015-2025 Honda'}. I ${wants}. Budget ${usd(budget)}. Credit's around ${score}."`;
 }
 
 /** Share of new customers who open with a 2027 model that Honda paused or discontinued after 2026. */
@@ -148,10 +149,12 @@ function buildLotRealityCustomer(r: Rng, index: number, lotReality: LotReality):
   const { tier, score } = rollCredit(r);
   const cashDown = Math.round((target.price * (0.05 + r() * 0.1)) / 100) * 100;
   const name = pick(r, NAMES);
+  const avatar = int(r, 0, AVATAR_COUNT - 1);
   const wants = needs.map((n) => NEED_TEXT[n]).join(' and ');
   return {
     id: `c${index}-lot-${lotReality.requestedModel.toLowerCase().replace(/\W+/g, '-')}-${target.id}`,
     name,
+    avatar,
     type: 'new',
     needs,
     budget,
@@ -161,7 +164,7 @@ function buildLotRealityCustomer(r: Rng, index: number, lotReality: LotReality):
     monthlyMax: monthlyMaxFor(target.price, cashDown, tier, false),
     target,
     candidates: shuffle(r, [target, ...distractors]),
-    line: `"Hi, I'm ${name.split(' ')[0]}. I'm looking for a new 2027 ${lotReality.requestedModel}. I ${wants}. I can go up to ${usd(budget)}, and my credit score is around ${score}."`,
+    line: `"${name.split(' ')[0]} here. Where is the 2027 ${lotReality.requestedModel}? I ${wants}. Budget ${usd(budget)}, credit around ${score}."`,
     lotReality,
   };
 }
@@ -190,9 +193,11 @@ export function buildCustomer(r: Rng, index: number, opts: BuildOpts = {}): Cust
   const { tier, score } = rollCredit(r);
   const cashDown = Math.round((target.price * (0.05 + r() * 0.1)) / 100) * 100;
   const name = pick(r, NAMES);
+  const avatar = int(r, 0, AVATAR_COUNT - 1);
   return {
     id: `c${index}-${target.id}`,
     name,
+    avatar,
     type,
     needs,
     budget,
@@ -218,6 +223,6 @@ export function generateShift(seed: number, opts: BuildOpts = {}): Customer[] {
     if (!seen.has(c.name)) return seen.add(c.name), c;
     const alt = NAMES.find((x) => !seen.has(x)) as string;
     seen.add(alt);
-    return { ...c, name: alt, line: c.line.replace(`I'm ${c.name.split(' ')[0]}`, `I'm ${alt.split(' ')[0]}`) };
+    return { ...c, name: alt, line: c.line.replace(`${c.name.split(' ')[0]} here`, `${alt.split(' ')[0]} here`) };
   });
 }
